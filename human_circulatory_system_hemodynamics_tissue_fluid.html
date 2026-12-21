@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Circulatory System, Hemodynamics &amp; Tissue Fluid</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 31, 50, 0.88), rgba(12, 18, 32, 0.96));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 17px;
+      width: 17px;
+      border-radius: 50%;
+      background: #f43f5e;
+      border: 2px solid #0f172a;
+      margin-top: -6.5px;
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.65);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    /* Cyan slider thumb variant for Module 4 */
+    input[type="range"].cyan-slider::-webkit-slider-thumb {
+      background: #06b6d4;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.65);
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -36; }
+    }
+    .vessel-flow-anim {
+      stroke-dasharray: 8 10;
+      animation: flowDash 1.2s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rose-500 selection:text-white">
+
+  <!-- TOP HEADER & 4-MODULE NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/90 px-4 py-3 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-3">
+      <!-- Brand + Global Slow-Study Controls -->
+      <div class="flex flex-wrap items-center gap-3 w-full xl:w-auto justify-between xl:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center shadow-lg shadow-rose-600/25 flex-shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+              Human Circulatory System <span class="text-rose-400 font-semibold">&amp; Hemodynamics</span>
+            </h1>
+            <p class="text-[11px] text-slate-400">Hematology • Vascular Atlas • Hemodynamics • Tissue Fluid &amp; Edema</p>
+          </div>
+        </div>
+
+        <!-- Global Slow-Study Speed & Play/Pause Controls -->
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-2.5 py-1.5 rounded-xl">
+          <button id="global-play-btn" onclick="toggleGlobalPlay()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 transition">
+            <span id="global-play-icon">⏸</span>
+            <span id="global-play-text" class="hidden sm:inline">Pause</span>
+          </button>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] text-slate-400 hidden sm:inline">Speed:</span>
+            <input id="global-speed-slider" type="range" min="0.15" max="2.5" step="0.05" value="0.5" class="w-16 sm:w-20 cyan-slider" oninput="setGlobalSpeed(this.value)" />
+            <span id="global-speed-badge" class="text-[11px] font-mono font-bold text-sky-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">0.50x</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Main Module Tabs -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-900 p-1.5 rounded-2xl border border-slate-800 w-full xl:w-auto">
+        <button id="tab-btn-1" onclick="switchModule(1)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all bg-rose-600 text-white shadow-md shadow-rose-600/30 flex items-center justify-center gap-1.5">
+          <span>🔬</span> <span class="truncate">1. Blood &amp; Diagnostics</span>
+        </button>
+        <button id="tab-btn-2" onclick="switchModule(2)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center gap-1.5">
+          <span>🫀</span> <span class="truncate">2. Body Vessels &amp; Routes</span>
+        </button>
+        <button id="tab-btn-3" onclick="switchModule(3)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center gap-1.5">
+          <span>📈</span> <span class="truncate">3. Flow &amp; Hemodynamics</span>
+        </button>
+        <button id="tab-btn-4" onclick="switchModule(4)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center gap-1.5">
+          <span>💧</span> <span class="truncate">4. Tissue Fluid &amp; Edema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-6">
+
+    <!-- ========================================================================
+         MODULE 1: BLOOD COMPOSITION & HEMATOLOGY DIAGNOSTIC LAB
+         ======================================================================== -->
+    <section id="module-1" class="space-y-5">
+      <!-- Top Row: Centrifuged Blood Tube + Interactive Cell Zoom Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left (4 cols): Centrifuged Blood Fractionation Tube -->
+        <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-base font-bold text-white">1A. Blood Fractionation</h2>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">Centrifuged Sample</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">Click any fraction layer or cell type to zoom into its ultrastructure &amp; adaptations.</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-5 my-2">
+            <!-- Interactive Test Tube Graphic -->
+            <div class="relative w-24 h-72 rounded-b-full rounded-t-lg border-2 border-slate-500/70 bg-slate-900/80 overflow-hidden shadow-inner flex flex-col">
+              <div class="h-[10%] bg-slate-900/90 border-b border-slate-700/60 flex items-center justify-center text-[9px] text-slate-500">Air</div>
+              <button onclick="selectCellType('plasma')" id="frac-plasma" class="h-[49%] bg-gradient-to-b from-amber-300/80 to-amber-400/90 hover:brightness-110 transition flex flex-col items-center justify-center text-slate-950 font-extrabold text-xs border-b border-amber-600/40 px-1 text-center">
+                <span>PLASMA</span>
+                <span class="text-[10px] font-bold opacity-80">~55%</span>
+              </button>
+              <button onclick="selectCellType('neutrophil')" id="frac-buffy" class="h-[6%] bg-slate-100 hover:bg-white transition flex items-center justify-center text-slate-900 font-extrabold text-[9px] tracking-tighter border-b border-slate-400">
+                BUFFY COAT (&lt;1%)
+              </button>
+              <button onclick="selectCellType('rbc')" id="frac-rbc" class="h-[35%] bg-gradient-to-b from-red-600 to-rose-800 hover:brightness-110 transition flex flex-col items-center justify-center text-white font-extrabold text-xs px-1 text-center">
+                <span>RBCs</span>
+                <span class="text-[10px] font-semibold opacity-90">~45%</span>
+              </button>
+            </div>
+
+            <!-- Component Selector Buttons -->
+            <div class="flex-1 space-y-2">
+              <button onclick="selectCellType('rbc')" id="cell-btn-rbc" class="cell-select-btn w-full text-left p-2.5 rounded-xl bg-rose-600/25 border border-rose-500 text-white transition">
+                <div class="text-xs font-bold text-rose-300">Erythrocytes (RBCs)</div>
+                <div class="text-[11px] text-slate-300">Biconcave, anucleate, Hb</div>
+              </button>
+              <button onclick="selectCellType('neutrophil')" id="cell-btn-neutrophil" class="cell-select-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-300 transition">
+                <div class="text-xs font-bold text-sky-300">Neutrophil (Phagocyte)</div>
+                <div class="text-[11px] text-slate-400">Multi-lobed nucleus, granules</div>
+              </button>
+              <button onclick="selectCellType('lymphocyte')" id="cell-btn-lymphocyte" class="cell-select-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-300 transition">
+                <div class="text-xs font-bold text-indigo-300">Lymphocyte (B &amp; T Cells)</div>
+                <div class="text-[11px] text-slate-400">Large round nucleus, thin rim</div>
+              </button>
+              <button onclick="selectCellType('monocyte')" id="cell-btn-monocyte" class="cell-select-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-300 transition">
+                <div class="text-xs font-bold text-purple-300">Monocyte → Macrophage</div>
+                <div class="text-[11px] text-slate-400">Kidney-shaped nucleus</div>
+              </button>
+              <button onclick="selectCellType('platelet')" id="cell-btn-platelet" class="cell-select-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-300 transition">
+                <div class="text-xs font-bold text-amber-300">Platelets (Thrombocytes)</div>
+                <div class="text-[11px] text-slate-400">Megakaryocyte fragments</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (8 cols): Interactive High-Magnification Cell Ultrastructure Zoom Canvas -->
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-white" id="cell-zoom-title">Erythrocyte (Red Blood Cell) — Ultrastructure &amp; Adaptations</h2>
+              <p class="text-xs text-slate-400" id="cell-zoom-subtitle">Click on highlighted organelles/features inside the cell diagram to inspect structure–function links</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-emerald-400" id="cell-size-badge">Diameter: ~7.5 µm</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1">
+            <!-- Canvas for Animated High-Mag Cell -->
+            <div class="md:col-span-7 relative h-[270px] sm:h-[300px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+              <canvas id="cell-zoom-canvas" class="w-full h-full block cursor-pointer"></canvas>
+              <div class="absolute bottom-2 left-2.5 text-[10px] text-slate-400 bg-slate-900/80 px-2 py-0.5 rounded">
+                Tip: Click hotspots on the cell to highlight structures
+              </div>
+            </div>
+
+            <!-- Structure & Function Breakdown Panel -->
+            <div class="md:col-span-5 flex flex-col justify-between bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1">Selected Feature / Structure</div>
+                <h3 class="text-sm font-bold text-white mb-2" id="cell-hotspot-title">Biconcave Central Depression</h3>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3" id="cell-hotspot-desc">
+                  Increases surface area-to-volume (SA:V) ratio by ~25–30%, shortening diffusion distance so O₂ rapidly reaches all hemoglobin molecules.
+                </p>
+              </div>
+
+              <div class="space-y-2 border-t border-slate-800 pt-3">
+                <div class="text-[11px] font-bold text-sky-300">Key Structure–Function Points:</div>
+                <ul id="cell-ial-bullets" class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                  <li>Anucleate &amp; lacks mitochondria/ER → maximizes internal space for Hemoglobin.</li>
+                  <li>Generates ATP anaerobically → does not consume the oxygen it carries.</li>
+                  <li>Contains carbonic anhydrase to catalyze CO₂ + H₂O ⇌ H₂CO₃ for CO₂ transport.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: UNKNOWN BLOOD SAMPLE DIAGNOSTIC LAB -->
+      <div class="glass-card rounded-2xl p-5 border-t-4 border-t-amber-500">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-extrabold uppercase rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Interactive Practical</span>
+              <h2 class="text-base sm:text-lg font-bold text-white">1B. Unknown Blood Sample Diagnostic Lab</h2>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Examine the peripheral blood smear under the virtual microscope, analyze cell morphology &amp; counts, and diagnose the patient's condition.</p>
+          </div>
+
+          <!-- Sample Selector Tabs -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="loadSmearSample(0)" id="smear-tab-0" class="smear-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow">Sample A</button>
+            <button onclick="loadSmearSample(1)" id="smear-tab-1" class="smear-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Sample B</button>
+            <button onclick="loadSmearSample(2)" id="smear-tab-2" class="smear-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Sample C</button>
+            <button onclick="loadSmearSample(3)" id="smear-tab-3" class="smear-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Sample D</button>
+            <button onclick="loadSmearSample(4)" id="smear-tab-4" class="smear-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Sample E</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Virtual Microscope Viewport (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-950 rounded-2xl p-4 border border-slate-800 relative">
+            <div class="w-full flex justify-between text-[11px] text-slate-400 mb-2">
+              <span id="smear-patient-id" class="font-bold text-amber-300">Patient #A-104 • 400x Oil Immersion</span>
+              <span>Wright-Giemsa Stain</span>
+            </div>
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full border-4 border-slate-700 shadow-[0_0_35px_rgba(0,0,0,0.9)] overflow-hidden bg-[#1b1118]">
+              <canvas id="smear-canvas" class="w-full h-full block"></canvas>
+            </div>
+            <div class="mt-2.5 text-[11px] text-slate-400 text-center">
+              Observe RBC shape/pallor, WBC count/nuclei, and platelet density.
+            </div>
+          </div>
+
+          <!-- Right: Lab Report & Diagnosis Quiz (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">Clinical Presentation &amp; Full Blood Count (FBC) Clues</div>
+              <p class="text-xs sm:text-sm text-slate-200 mb-3" id="smear-clinical-note"></p>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                  <div class="text-[10px] text-slate-400">RBC Count / Hb</div>
+                  <div class="font-bold text-rose-400" id="smear-fbc-rbc"></div>
+                </div>
+                <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                  <div class="text-[10px] text-slate-400">WBC Count</div>
+                  <div class="font-bold text-sky-300" id="smear-fbc-wbc"></div>
+                </div>
+                <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                  <div class="text-[10px] text-slate-400">Platelet Count</div>
+                  <div class="font-bold text-amber-300" id="smear-fbc-plt"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-slate-300 mb-2">Select Your Diagnosis for this Blood Sample:</div>
+              <div id="diagnosis-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+
+            <div id="diagnosis-feedback-box" class="hidden rounded-xl p-3.5 border text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MODULE 2: FULL-BODY HUMAN CIRCULATORY SYSTEM & DRAINAGE ROUTES
+         ======================================================================== -->
+    <section id="module-2" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white">2. Human Double Circulatory System &amp; Major Drainage Routes</h2>
+          <p class="text-xs text-slate-400">Filter specific organ circuits or click any vessel to trace oxygenated/deoxygenated blood flow.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 justify-center">
+          <button onclick="setCircuitFilter('all')" id="filter-btn-all" class="circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white shadow">All Circuits</button>
+          <button onclick="setCircuitFilter('pulmonary')" id="filter-btn-pulmonary" class="circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Pulmonary</button>
+          <button onclick="setCircuitFilter('head')" id="filter-btn-head" class="circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Head &amp; Upper Limbs</button>
+          <button onclick="setCircuitFilter('hepatic')" id="filter-btn-hepatic" class="circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Hepatic Portal &amp; Liver</button>
+          <button onclick="setCircuitFilter('renal')" id="filter-btn-renal" class="circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Renal (Kidneys)</button>
+          <button onclick="setCircuitFilter('lower')" id="filter-btn-lower" class="circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Lower Limbs</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between mb-2 text-xs gap-2">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="flex items-center gap-1.5 font-bold text-rose-400">
+                <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Oxygenated Blood
+              </span>
+              <span class="flex items-center gap-1.5 font-bold text-sky-400">
+                <span class="w-3 h-3 rounded-full bg-sky-500 inline-block"></span> Deoxygenated Blood
+              </span>
+              <span class="flex items-center gap-1.5 font-bold text-purple-400">
+                <span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span> Hepatic Portal (Nutrient-Rich, Low O₂)
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[540px] sm:h-[580px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <canvas id="body-circ-canvas" class="w-full h-full block cursor-pointer"></canvas>
+            <div class="absolute bottom-2.5 right-3 text-[11px] text-slate-400 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-800">
+              Click any vessel or organ box to inspect drainage details
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Selected Vessel / Organ</span>
+              <span id="vessel-oxy-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                Oxygenated • High Pressure
+              </span>
+            </div>
+            <h3 id="vessel-detail-name" class="text-lg font-extrabold text-white mb-1.5">Aorta (Aortic Arch &amp; Systemic Trunk)</h3>
+            <p id="vessel-detail-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3"></p>
+            <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-1.5 text-xs">
+              <div><span class="font-bold text-amber-300">Origin / Input:</span> <span id="vessel-origin" class="text-slate-300"></span></div>
+              <div><span class="font-bold text-emerald-300">Destination / Drainage:</span> <span id="vessel-dest" class="text-slate-300"></span></div>
+              <div><span class="font-bold text-sky-300">Structural Adaptation:</span> <span id="vessel-struct" class="text-slate-300"></span></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 flex-1 flex flex-col">
+            <h3 class="text-sm font-bold text-white mb-2">Key Vessels &amp; Drainage Pathways</h3>
+            <div id="vessel-directory-list" class="space-y-1.5 overflow-y-auto max-h-[260px] pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MODULE 3: HEMODYNAMICS, VESSEL STRUCTURE & PHYSIOLOGICAL SIMULATOR
+         ======================================================================== -->
+    <section id="module-3" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">3. Blood Vessel Features &amp; Hemodynamic Simulator</h2>
+            <p class="text-xs text-slate-400">Adjust vessel wall structure, branching cross-sectional area, arteriolar lumen diameter, and venous valve competence to observe effects on flow rate, pressure, exchange, venous return, and cardiac output.</p>
+          </div>
+          <button onclick="resetHemodynamics()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 self-start sm:self-auto">
+            Reset Healthy Baseline
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-rose-300">1. Arterial Wall Elasticity</label>
+              <span id="val-elasticity" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded">100% (Healthy)</span>
+            </div>
+            <input id="slider-elasticity" type="range" min="20" max="120" value="100" class="w-full my-1.5" oninput="updateHemodynamics()" />
+            <p class="text-[11px] text-slate-400">Low = Arteriosclerosis (stiff walls lose elastic recoil; wider pulse pressure).</p>
+          </div>
+
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-emerald-300">2. Capillary Cross-Section</label>
+              <span id="val-branching" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded">100% (~4500 cm²)</span>
+            </div>
+            <input id="slider-branching" type="range" min="30" max="140" value="100" class="w-full my-1.5" oninput="updateHemodynamics()" />
+            <p class="text-[11px] text-slate-400">Extensive branching increases total cross-sectional area, slowing blood velocity.</p>
+          </div>
+
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-amber-300">3. Arteriolar Lumen Size</label>
+              <span id="val-lumen" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded">100% (Normal)</span>
+            </div>
+            <input id="slider-lumen" type="range" min="50" max="150" value="100" class="w-full my-1.5" oninput="updateHemodynamics()" />
+            <p class="text-[11px] text-slate-400">&lt;100% Vasoconstriction (↑ peripheral resistance); &gt;100% Vasodilation.</p>
+          </div>
+
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-sky-300">4. Venous Valves &amp; Pump</label>
+              <span id="val-valves" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded">100% (Intact)</span>
+            </div>
+            <input id="slider-valves" type="range" min="15" max="130" value="100" class="w-full my-1.5" oninput="updateHemodynamics()" />
+            <p class="text-[11px] text-slate-400">Low = Incompetent/varicose valves (backflow &amp; venous pooling); High = Exercise.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">Vascular Continuum: Heart → Arteries → Capillaries → Veins</h3>
+              <p class="text-xs text-slate-400">Visualizing wall thickness, lumen diameter, capillary branching, velocity &amp; venous valves</p>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[310px] sm:h-[330px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <canvas id="hemo-flow-canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 text-center">
+              <div class="text-[10px] text-slate-400 font-semibold">Arterial BP (Sys/Dia)</div>
+              <div class="text-sm font-extrabold text-rose-400 tabular-nums" id="metric-bp">120 / 80 mmHg</div>
+            </div>
+            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 text-center">
+              <div class="text-[10px] text-slate-400 font-semibold">Capillary Flow Velocity</div>
+              <div class="text-sm font-extrabold text-emerald-400 tabular-nums" id="metric-cap-vel">0.05 cm/s</div>
+            </div>
+            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 text-center">
+              <div class="text-[10px] text-slate-400 font-semibold">Venous Return Rate</div>
+              <div class="text-sm font-extrabold text-sky-400 tabular-nums" id="metric-vr">5.0 L/min</div>
+            </div>
+            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 text-center">
+              <div class="text-[10px] text-slate-400 font-semibold">Cardiac Output (HR×SV)</div>
+              <div class="text-sm font-extrabold text-amber-400 tabular-nums" id="metric-co">5.0 L/min</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-4 flex flex-col">
+          <div class="mb-2">
+            <h3 class="text-sm sm:text-base font-bold text-white">Pressure, Flow Velocity &amp; Cross-Sectional Area</h3>
+            <div class="flex flex-wrap gap-3 text-[11px] mt-1">
+              <span class="flex items-center gap-1 text-rose-400 font-bold"><span class="w-2.5 h-0.5 bg-rose-400 inline-block"></span> Pressure (mmHg)</span>
+              <span class="flex items-center gap-1 text-sky-400 font-bold"><span class="w-2.5 h-0.5 bg-sky-400 inline-block"></span> Flow Velocity (cm/s)</span>
+              <span class="flex items-center gap-1 text-emerald-400 font-bold"><span class="w-2.5 h-0.5 bg-emerald-400 inline-block"></span> Cross-Sectional Area</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[310px] sm:h-[330px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <canvas id="hemo-graph-canvas" class="w-full h-full block"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">
+            Notice how velocity drops sharply in capillaries due to the huge total cross-sectional area, while pressure drops steepest across resistant arterioles.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-emerald-500">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-sm font-bold text-emerald-300">1. Efficiency of Material Exchange</h3>
+            <span id="badge-exchange" class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300">Optimal</span>
+          </div>
+          <p id="text-exchange" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-sky-500">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-sm font-bold text-sky-300">2. Venous Return to the Heart</h3>
+            <span id="badge-vr" class="px-2 py-0.5 text-[10px] font-bold rounded bg-sky-500/20 text-sky-300">Normal (5.0 L/min)</span>
+          </div>
+          <p id="text-vr" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-amber-500">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-sm font-bold text-amber-300">3. Cardiac Output &amp; Frank-Starling</h3>
+            <span id="badge-co" class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300">5.0 L/min</span>
+          </div>
+          <p id="text-co" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MODULE 4: TISSUE FLUID FORMATION, LYMPHATIC DRAINAGE & EDEMA
+         ======================================================================== -->
+    <section id="module-4" class="hidden space-y-5">
+
+      <!-- Top Bar: Clinical Edema Condition Presets & Sliders -->
+      <div class="glass-card rounded-2xl p-5 border-t-4 border-t-cyan-500">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-extrabold uppercase rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Microcirculation</span>
+              <h2 class="text-base sm:text-lg font-bold text-white">4. Tissue Fluid Formation, Osmotic Reabsorption &amp; Edema</h2>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Adjust capillary hydrostatic pressure, blood water potential (plasma proteins), endothelial permeability, and lymphatic drainage—or select a clinical condition leading to edema.</p>
+          </div>
+
+          <!-- One-Click Clinical Condition Presets -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="applyEdemaPreset('normal')" id="edema-preset-normal" class="edema-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow">Normal Homeostasis</button>
+            <button onclick="applyEdemaPreset('hypertension')" id="edema-preset-hypertension" class="edema-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">High Blood Pressure</button>
+            <button onclick="applyEdemaPreset('kwashiorkor')" id="edema-preset-kwashiorkor" class="edema-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Low Plasma Proteins (Kwashiorkor)</button>
+            <button onclick="applyEdemaPreset('inflammation')" id="edema-preset-inflammation" class="edema-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Inflammation / Histamine</button>
+            <button onclick="applyEdemaPreset('lymph_block')" id="edema-preset-lymph_block" class="edema-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Lymphatic Blockage</button>
+          </div>
+        </div>
+
+        <!-- 4 Interactive Physiological Sliders -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Slider 1: Arteriole Blood Hydrostatic Pressure (P_H) -->
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-rose-300">1. Arteriole Blood Pressure (P<sub>H</sub>)</label>
+              <span id="val-tf-pb" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded tabular-nums">4.3 kPa (32 mmHg)</span>
+            </div>
+            <input id="slider-tf-pb" type="range" min="2.2" max="6.8" step="0.1" value="4.3" class="w-full my-1.5" oninput="updateTissueFluid()" />
+            <p class="text-[11px] text-slate-400">Hydrostatic pressure pushing water &amp; small solutes OUT of capillary pores (Ultrafiltration).</p>
+          </div>
+
+          <!-- Slider 2: Blood Water Potential (Ψ_blood) / Plasma Albumin -->
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-amber-300">2. Blood Water Potential (Ψ<sub>blood</sub>)</label>
+              <span id="val-tf-psi" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded tabular-nums">-3.3 kPa (Normal)</span>
+            </div>
+            <input id="slider-tf-psi" type="range" min="1.2" max="4.5" step="0.1" value="3.3" class="w-full my-1.5 cyan-slider" oninput="updateTissueFluid()" />
+            <p class="text-[11px] text-slate-400">Lowered (made more negative) by plasma proteins (Albumin) to draw water back in by osmosis.</p>
+          </div>
+
+          <!-- Slider 3: Capillary Endothelial Permeability -->
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-purple-300">3. Capillary Wall Permeability</label>
+              <span id="val-tf-perm" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded">Normal (Tight Gaps)</span>
+            </div>
+            <input id="slider-tf-perm" type="range" min="100" max="220" step="10" value="100" class="w-full my-1.5" oninput="updateTissueFluid()" />
+            <p class="text-[11px] text-slate-400">High permeability (histamine) lets plasma proteins leak out, making tissue fluid Ψ more negative.</p>
+          </div>
+
+          <!-- Slider 4: Lymphatic Drainage Efficiency -->
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-emerald-300">4. Lymphatic Drainage</label>
+              <span id="val-tf-lymph" class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded tabular-nums">100% (Patent)</span>
+            </div>
+            <input id="slider-tf-lymph" type="range" min="0" max="120" step="10" value="100" class="w-full my-1.5 cyan-slider" oninput="updateTissueFluid()" />
+            <p class="text-[11px] text-slate-400">Drains excess ~10–15% interstitial fluid &amp; leaked proteins back to subclavian veins.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Row: Animated Capillary Exchange Canvas (Left 7 cols) + Starling Forces & NFP Readouts (Right 5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left (7 cols): Live Capillary Bed, Interstitial Tissue Fluid & Lymphatic Vessel Animation -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">Capillary Bed, Tissue Cells &amp; Lymphatic Capillary</h3>
+              <p class="text-xs text-slate-400">Visualizing ultrafiltration (arteriole end), osmotic reabsorption (venule end), and interstitial volume</p>
+            </div>
+            <span id="edema-status-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              Balanced Tissue Fluid Volume
+            </span>
+          </div>
+
+          <div class="relative w-full h-[350px] sm:h-[385px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <canvas id="tissue-fluid-canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- Molecular Legend Strip -->
+          <div class="mt-3 pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="flex items-center gap-1.5 text-rose-400 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> RBCs (Retained)</span>
+            <span class="flex items-center gap-1.5 text-amber-300 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Plasma Proteins (Albumin)</span>
+            <span class="flex items-center gap-1.5 text-cyan-300 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> H₂O, O₂ &amp; Glucose (Out)</span>
+            <span class="flex items-center gap-1.5 text-teal-300 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-teal-400 inline-block"></span> H₂O, CO₂ &amp; Urea (In)</span>
+            <span class="flex items-center gap-1.5 text-emerald-400 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Lymph Drainage (~10–15%)</span>
+          </div>
+        </div>
+
+        <!-- Right (5 cols): Starling Forces Graph, NFP Readouts & Tissue Fluid Volume Gauge -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-white mb-0.5">Hydrostatic Pressure vs. Water Potential Pull</h3>
+            <p class="text-xs text-slate-400 mb-2">Net Filtration Pressure: <span class="font-mono text-slate-200">NFP = P<sub>H</sub> − |ΔΨ|</span></p>
+            <div class="flex flex-wrap gap-3 text-[11px] mb-1.5">
+              <span class="flex items-center gap-1 text-rose-400 font-bold"><span class="w-3 h-0.5 bg-rose-400 inline-block"></span> Blood Hydrostatic (P<sub>H</sub>)</span>
+              <span class="flex items-center gap-1 text-amber-400 font-bold"><span class="w-3 h-0.5 border-b-2 border-dashed border-amber-400 inline-block"></span> Inward Osmotic Pull (|ΔΨ|)</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[205px] sm:h-[215px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <canvas id="starling-graph-canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- Arteriole vs Venule Net Filtration Pressure (NFP) Cards -->
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="bg-slate-900/90 p-2 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-cyan-300 font-semibold">Arteriole End NFP (Outward)</div>
+              <div class="text-xs sm:text-sm font-extrabold text-cyan-400 tabular-nums" id="tf-nfp-art">+1.0 kPa (+7.5 mmHg)</div>
+              <div class="text-[10px] text-slate-400" id="tf-metric-out">Ultrafiltration: 20.0 L/day</div>
+            </div>
+            <div class="bg-slate-900/90 p-2 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-teal-300 font-semibold">Venule End NFP (Inward)</div>
+              <div class="text-xs sm:text-sm font-extrabold text-teal-400 tabular-nums" id="tf-nfp-ven">-1.7 kPa (-12.8 mmHg)</div>
+              <div class="text-[10px] text-slate-400" id="tf-metric-in">Reabsorption: 18.0 L/day</div>
+            </div>
+          </div>
+
+          <!-- Live Tissue Fluid Volume Gauge -->
+          <div class="bg-slate-900/95 p-3 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="font-bold text-slate-200">Interstitial Tissue Fluid Volume Gauge</span>
+              <span id="tf-metric-net" class="font-extrabold text-emerald-400 tabular-nums">100% (Balanced • 0.0 L/day net)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-950 border border-slate-700 overflow-hidden relative">
+              <!-- Normal marker tick at 35% of bar width -->
+              <div class="absolute top-0 bottom-0 left-[35%] w-0.5 bg-white/60 z-10" title="Normal Homeostatic Volume"></div>
+              <div id="tf-volume-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300" style="width: 35%;"></div>
+            </div>
+            <div class="flex justify-between text-[9.5px] text-slate-400 mt-1">
+              <span>Depleted</span>
+              <span class="text-slate-200 font-semibold">Normal Homeostasis</span>
+              <span class="text-rose-400 font-semibold">Severe Edema</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Step-by-Step Mechanism & Edema Pathophysiology Analysis -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-cyan-500">
+          <h3 class="text-sm font-bold text-cyan-300 mb-1.5">Step 1: Ultrafiltration (Arteriole End)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Pumping of the Left Ventricle creates high <strong>Blood Hydrostatic Pressure (P<sub>H</sub> ≈ 4.3 kPa / 32 mmHg)</strong> at the arteriole end. Because P<sub>H</sub> exceeds the inward osmotic pull of plasma proteins (~3.3 kPa), water, glucose, amino acids, O₂, and mineral ions are forced out through narrow gaps between capillary endothelial cells to form <strong>Tissue Fluid</strong>. Large plasma proteins (albumin) and RBCs are too large to pass through.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-teal-500">
+          <h3 class="text-sm font-bold text-teal-300 mb-1.5">Step 2: Osmotic Reabsorption (Venule End)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Friction against the narrow capillary walls causes <strong>P<sub>H</sub> to fall sharply to ~1.6 kPa (12 mmHg)</strong> at the venule end. Retained plasma proteins maintain a low (more negative) <strong>Blood Water Potential (Ψ<sub>blood</sub> ≈ -3.3 kPa)</strong> compared to tissue fluid. Because the inward water potential gradient now exceeds P<sub>H</sub>, ~85–90% of water (plus CO₂ and urea) moves back into the capillary by <strong>osmosis</strong>.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-t-4 border-t-rose-500">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-sm font-bold text-rose-300">Step 3: Lymphatic Return &amp; Edema</h3>
+            <span id="edema-diag-badge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300">No Edema</span>
+          </div>
+          <p id="edema-diag-explanation" class="text-xs text-slate-300 leading-relaxed">
+            The remaining ~10–15% of tissue fluid enters blind-ended <strong>lymphatic capillaries</strong> via overlapping endothelial flap valves, becoming lymph that returns to the bloodstream at the subclavian veins. Net tissue fluid volume remains constant.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * GLOBAL STATE & 4-MODULE NAVIGATION CONTROLLER
+     * ============================================================================
+     */
+    const appState = {
+      activeModule: 1,
+      isPlaying: true,
+      speed: 0.5,
+      animTime: 0,
+      lastTimestamp: 0,
+
+      // Module 1 State
+      selectedCell: 'rbc',
+      selectedHotspotIdx: 0,
+      currentSmearIdx: 0,
+      smearCells: [],
+
+      // Module 2 State
+      circuitFilter: 'all',
+      selectedVesselId: 'aorta',
+      bodyParticles: [],
+
+      // Module 3 State
+      hemo: {
+        elasticity: 100,
+        branching: 100,
+        lumen: 100,
+        valves: 100
+      },
+      hemoParticles: [],
+
+      // Module 4 State (Tissue Fluid & Edema)
+      tf: {
+        pbArteriole: 4.3,    // kPa (default 4.3 kPa ~ 32 mmHg)
+        psiBloodMag: 3.3,    // kPa magnitude -> Ψ_blood = -3.3 kPa
+        permeability: 100,   // % (100% = tight gaps; >100% = protein leakage)
+        lymphDrain: 100,     // % (100% = normal; 0% = blocked)
+        swellingLevel: 0.25, // Visual interstitial expansion (0.1 to 1.0)
+        particles: []
+      }
+    };
+
+    function switchModule(modNum) {
+      appState.activeModule = modNum;
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById(`module-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (i === modNum) {
+          sec.classList.remove('hidden');
+          const activeAccent = i === 4 ? 'bg-cyan-600 shadow-cyan-600/30' : 'bg-rose-600 shadow-rose-600/30';
+          btn.className = `px-3 py-2 rounded-xl text-xs font-bold transition-all ${activeAccent} text-white shadow-md flex items-center justify-center gap-1.5`;
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center gap-1.5';
+        }
+      }
+      if (modNum === 2) initBodyParticles();
+      if (modNum === 3) updateHemodynamics();
+      if (modNum === 4) {
+        initTissueFluidParticles();
+        updateTissueFluid();
+      }
+    }
+
+    function toggleGlobalPlay() {
+      appState.isPlaying = !appState.isPlaying;
+      const icon = document.getElementById('global-play-icon');
+      const text = document.getElementById('global-play-text');
+      const btn = document.getElementById('global-play-btn');
+      if (appState.isPlaying) {
+        icon.textContent = '⏸';
+        text.textContent = 'Pause';
+        btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 transition';
+      } else {
+        icon.textContent = '▶';
+        text.textContent = 'Play';
+        btn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1 transition';
+      }
+    }
+
+    function setGlobalSpeed(val) {
+      appState.speed = parseFloat(val);
+      document.getElementById('global-speed-badge').textContent = `${appState.speed.toFixed(2)}x`;
+    }
+
+    /**
+     * ============================================================================
+     * MODULE 1: BLOOD COMPOSITION, CELL ZOOM & UNKNOWN SMEAR DIAGNOSTIC LAB
+     * ============================================================================
+     */
+    const CELL_DATA = {
+      rbc: {
+        title: 'Erythrocyte (Red Blood Cell) — Ultrastructure & Adaptations',
+        size: 'Diameter: ~7.5 µm',
+        hotspots: [
+          {
+            x: 0.5, y: 0.5, label: 'Biconcave Central Depression',
+            desc: 'Increases surface area-to-volume (SA:V) ratio by ~25–30%, shortening diffusion distance so O₂ rapidly reaches all hemoglobin molecules.'
+          },
+          {
+            x: 0.3, y: 0.35, label: 'Hemoglobin-Packed Cytoplasm',
+            desc: 'Each RBC holds ~270 million quaternary Hemoglobin (Hb) proteins (4 polypeptide chains + 4 Fe²⁺ heme groups), binding up to 4 O₂ molecules.'
+          },
+          {
+            x: 0.72, y: 0.58, label: 'Flexible Spectrin Plasma Membrane',
+            desc: 'Elastic membrane cytoskeleton allows the 7.5 µm disc to deform and squeeze single-file through narrow 5 µm capillaries without rupturing.'
+          }
+        ],
+        bullets: [
+          'Anucleate & lacks mitochondria/ER → maximizes internal space for Hemoglobin.',
+          'Generates ATP anaerobically → does not consume the oxygen it carries.',
+          'Contains carbonic anhydrase to catalyze CO₂ + H₂O ⇌ H₂CO₃ for CO₂ transport.'
+        ]
+      },
+      neutrophil: {
+        title: 'Neutrophil (Granulocyte Phagocyte) — Ultrastructure & Adaptations',
+        size: 'Diameter: 12–15 µm',
+        hotspots: [
+          {
+            x: 0.48, y: 0.46, label: 'Multi-Lobed Nucleus (3–5 Lobes)',
+            desc: 'Segmented nuclear lobes connected by thin chromatin strands allow extreme cellular deformability during diapedesis (squeezing between capillary endothelial cells).'
+          },
+          {
+            x: 0.68, y: 0.35, label: 'Lysosomal & Azurophilic Granules',
+            desc: 'Packed with hydrolytic enzymes (lysozyme, myeloperoxidase, defensins) that fuse with phagosomes to digest engulfed bacteria.'
+          },
+          {
+            x: 0.28, y: 0.62, label: 'Amoeboid Pseudopodia Membrane',
+            desc: 'Receptors detect bacterial opsonins (antibodies/complement), extending pseudopodia to engulf pathogens via phagocytosis.'
+          }
+        ],
+        bullets: [
+          'Most abundant leukocyte (~55–70% of WBCs); first responder to acute bacterial infection.',
+          'Short lifespan (hours to a few days); dead neutrophils form pus at infection sites.',
+          'Uses respiratory burst (reactive oxygen species) to destroy phagocytosed microbes.'
+        ]
+      },
+      lymphocyte: {
+        title: 'Lymphocyte (B-Cells & T-Cells) — Ultrastructure & Adaptations',
+        size: 'Diameter: 7–10 µm',
+        hotspots: [
+          {
+            x: 0.5, y: 0.5, label: 'Large Spherical Condensed Nucleus',
+            desc: 'Occupies ~85–90% of cell volume, housing gene loci ready for rapid clonal expansion and transcription of specific antibodies or cytokines.'
+          },
+          {
+            x: 0.75, y: 0.32, label: 'Thin Rim of Basophilic Cytoplasm',
+            desc: 'Contains abundant free ribosomes; upon antigen activation, B-lymphocytes expand rough ER to differentiate into antibody-secreting Plasma Cells.'
+          },
+          {
+            x: 0.25, y: 0.45, label: 'Antigen-Specific Surface Receptors (BCR/TCR)',
+            desc: 'Each lymphocyte expresses millions of identical receptor proteins specific to a single non-self antigen epitope.'
+          }
+        ],
+        bullets: [
+          'Key mediators of specific (adaptive) immunity (~20–35% of circulating WBCs).',
+          'B-lymphocytes mediate humoral immunity (antibodies); T-lymphocytes mediate cell-mediated immunity.',
+          'Produces long-lived Memory Cells for rapid secondary immune responses.'
+        ]
+      },
+      monocyte: {
+        title: 'Monocyte (Agranulocyte Precursor) — Ultrastructure & Adaptations',
+        size: 'Diameter: 15–20 µm',
+        hotspots: [
+          {
+            x: 0.47, y: 0.48, label: 'Kidney / Horseshoe-Shaped Nucleus',
+            desc: 'Large indented nucleus directs extensive protein synthesis when the monocyte migrates into tissues and differentiates into a Macrophage.'
+          },
+          {
+            x: 0.68, y: 0.62, label: 'Abundant Lysosomes & Golgi Apparatus',
+            desc: 'Supports prolonged phagocytosis of large pathogens, dead cells, and cellular debris without self-destructing.'
+          },
+          {
+            x: 0.3, y: 0.32, label: 'MHC Class II Antigen Presentation Machinery',
+            desc: 'Processes engulfed pathogen antigens and displays them on MHC-II molecules to activate T-helper (CD4⁺) lymphocytes.'
+          }
+        ],
+        bullets: [
+          'Largest circulating leukocyte (~2–8% of WBCs); circulates 1–3 days before entering tissues.',
+          'Differentiates into tissue Macrophages (e.g., Kupffer cells in liver, alveolar macrophages).',
+          'Bridges innate phagocytosis and adaptive immunity via Antigen Presentation.'
+        ]
+      },
+      platelet: {
+        title: 'Platelets (Thrombocytes) — Ultrastructure & Blood Clotting Role',
+        size: 'Diameter: 2–3 µm (Fragments)',
+        hotspots: [
+          {
+            x: 0.5, y: 0.5, label: 'Anucleate Megakaryocyte Cell Fragments',
+            desc: 'Pinched off from giant bone marrow megakaryocytes; small size allows them to marginate near vessel walls to detect endothelial damage immediately.'
+          },
+          {
+            x: 0.36, y: 0.42, label: 'Alpha & Dense Granules (Thromboplastin / Serotonin)',
+            desc: 'Upon contact with exposed collagen fibers, platelets degranulate—releasing serotonin (vasoconstriction) and clotting factors (thromboplastin).'
+          },
+          {
+            x: 0.65, y: 0.58, label: 'Glycoprotein Adhesion Receptors & Actin/Myosin',
+            desc: 'Causes platelets to become sticky, aggregate into a temporary platelet plug, and contract to pull wound edges together.'
+          }
+        ],
+        bullets: [
+          'Initiates the coagulation cascade: Thromboplastin + Ca²⁺ converts Prothrombin → Thrombin.',
+          'Thrombin catalyzes soluble Fibrinogen → insoluble Fibrin meshwork trapping RBCs.',
+          'Prevents excessive blood loss and entry of pathogens through damaged endothelium.'
+        ]
+      },
+      plasma: {
+        title: 'Blood Plasma (Liquid Extracellular Matrix) — Composition & Roles',
+        size: '55% of Total Blood Volume',
+        hotspots: [
+          {
+            x: 0.35, y: 0.4, label: 'Water Solvent (~90–92% of Plasma)',
+            desc: 'High specific heat capacity stabilizes core body temperature; dipolar solvent transports dissolved glucose, amino acids, urea, ions, and hormones.'
+          },
+          {
+            x: 0.65, y: 0.45, label: 'Plasma Proteins (~7%): Albumin, Globulins, Fibrinogen',
+            desc: 'Albumin generates colloid osmotic (oncotic) pressure (~3.3 kPa / 25 mmHg) to draw tissue fluid back into capillaries; Fibrinogen enables clotting.'
+          },
+          {
+            x: 0.5, y: 0.68, label: 'Bicarbonate Ions (HCO₃⁻) & Buffers',
+            desc: 'Carries ~70–85% of metabolically produced CO₂ from respiring tissues to the lungs while buffering blood pH tightly at 7.35–7.45.'
+          }
+        ],
+        bullets: [
+          'Plasma proteins are too large to pass through normal capillary endothelial gaps.',
+          'Maintains blood viscosity and negative blood water potential (Ψ_blood) for osmotic reabsorption.',
+          'Serum = Blood Plasma minus Fibrinogen and clotting factors.'
+        ]
+      }
+    };
+
+    function selectCellType(type) {
+      appState.selectedCell = type;
+      appState.selectedHotspotIdx = 0;
+
+      document.querySelectorAll('.cell-select-btn').forEach(btn => {
+        btn.className = 'cell-select-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-300 transition';
+      });
+      const activeBtn = document.getElementById(`cell-btn-${type}`);
+      if (activeBtn) {
+        activeBtn.className = 'cell-select-btn w-full text-left p-2.5 rounded-xl bg-rose-600/25 border border-rose-500 text-white transition';
+      }
+
+      const data = CELL_DATA[type];
+      document.getElementById('cell-zoom-title').textContent = data.title;
+      document.getElementById('cell-size-badge').textContent = data.size;
+      document.getElementById('cell-ial-bullets').innerHTML = data.bullets.map(b => `<li>${b}</li>`).join('');
+      selectHotspot(0);
+    }
+
+    function selectHotspot(idx) {
+      appState.selectedHotspotIdx = idx;
+      const data = CELL_DATA[appState.selectedCell];
+      const hs = data.hotspots[idx] || data.hotspots[0];
+      document.getElementById('cell-hotspot-title').textContent = hs.label;
+      document.getElementById('cell-hotspot-desc').textContent = hs.desc;
+    }
+
+    const cellZoomCanvas = document.getElementById('cell-zoom-canvas');
+    cellZoomCanvas.addEventListener('click', (e) => {
+      const rect = cellZoomCanvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      const hotspots = CELL_DATA[appState.selectedCell].hotspots;
+      let bestIdx = 0;
+      let bestDist = 999;
+      hotspots.forEach((hs, idx) => {
+        const d = Math.hypot(nx - hs.x, ny - hs.y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      selectHotspot(bestIdx);
+    });
+
+    function renderCellZoomCanvas() {
+      const rect = cellZoomCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (cellZoomCanvas.width !== Math.floor(rect.width * dpr) || cellZoomCanvas.height !== Math.floor(rect.height * dpr)) {
+        cellZoomCanvas.width = Math.floor(rect.width * dpr);
+        cellZoomCanvas.height = Math.floor(rect.height * dpr);
+      }
+      const ctx = cellZoomCanvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H);
+      ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2);
+      ctx.stroke();
+
+      const cx = W * 0.5;
+      const cy = H * 0.5;
+      const pulse = Math.sin(appState.animTime * 2.5) * 3;
+      const type = appState.selectedCell;
+
+      if (type === 'rbc') {
+        const R = Math.min(W, H) * 0.33 + pulse * 0.5;
+        const grad = ctx.createRadialGradient(cx, cy, R * 0.15, cx, cy, R);
+        grad.addColorStop(0, '#7f1d1d');
+        grad.addColorStop(0.45, '#b91c1c');
+        grad.addColorStop(0.78, '#ef4444');
+        grad.addColorStop(1, '#991b1b');
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#fca5a5';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(64, 42);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(-50, -28, 100, 56, 8);
+        ctx.fill(); ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-34, -8);
+        ctx.bezierCurveTo(-18, -18, -8, -4, 0, -4);
+        ctx.bezierCurveTo(8, -4, 18, -18, 34, -8);
+        ctx.bezierCurveTo(40, 0, 40, 8, 34, 8);
+        ctx.bezierCurveTo(18, 18, 8, 4, 0, 4);
+        ctx.bezierCurveTo(-8, 4, -18, 18, -34, 8);
+        ctx.bezierCurveTo(-40, 8, -40, 0, -34, -8);
+        ctx.fillStyle = '#dc2626';
+        ctx.fill();
+        ctx.strokeStyle = '#fca5a5';
+        ctx.stroke();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 9px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Side Profile (Biconcave)', 0, 22);
+        ctx.restore();
+      } else if (type === 'neutrophil') {
+        const R = Math.min(W, H) * 0.34;
+        ctx.beginPath();
+        for (let i = 0; i <= 36; i++) {
+          const a = (i / 36) * Math.PI * 2;
+          const wobble = R + Math.sin(a * 5 + appState.animTime * 2) * 5;
+          const x = cx + Math.cos(a) * wobble;
+          const y = cy + Math.sin(a) * wobble;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        for (let g = 0; g < 26; g++) {
+          const ga = g * 2.39996;
+          const gr = (g / 26) * (R * 0.78);
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(ga) * gr, cy + Math.sin(ga) * gr, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = g % 2 === 0 ? '#f472b6' : '#a78bfa';
+          ctx.fill();
+        }
+
+        const lobes = [
+          { x: cx - 26, y: cy - 16, r: 17 },
+          { x: cx + 22, y: cy - 20, r: 16 },
+          { x: cx + 24, y: cy + 20, r: 17 },
+          { x: cx - 20, y: cy + 22, r: 15 }
+        ];
+        ctx.strokeStyle = '#4338ca';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(lobes[0].x, lobes[0].y);
+        lobes.forEach(l => ctx.lineTo(l.x, l.y));
+        ctx.stroke();
+
+        lobes.forEach(l => {
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#312e81';
+          ctx.fill();
+          ctx.strokeStyle = '#818cf8';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      } else if (type === 'lymphocyte') {
+        const R = Math.min(W, H) * 0.30;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(129, 140, 248, 0.25)';
+        ctx.fill();
+        ctx.strokeStyle = '#818cf8';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx - 3, cy + 2, R * 0.82, 0, Math.PI * 2);
+        ctx.fillStyle = '#312e81';
+        ctx.fill();
+        ctx.strokeStyle = '#a5b4fc';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          const rx = cx + Math.cos(a) * R;
+          const ry = cy + Math.sin(a) * R;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx + Math.cos(a) * 10, ry + Math.sin(a) * 10);
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      } else if (type === 'monocyte') {
+        const R = Math.min(W, H) * 0.36;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(192, 132, 252, 0.2)';
+        ctx.fill();
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx - 6, cy);
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.56, -Math.PI * 0.72, Math.PI * 0.72, false);
+        ctx.bezierCurveTo(10, 18, 10, -18, Math.cos(-Math.PI * 0.72) * R * 0.56, Math.sin(-Math.PI * 0.72) * R * 0.56);
+        ctx.fillStyle = '#4c1d95';
+        ctx.fill();
+        ctx.strokeStyle = '#d8b4fe';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      } else if (type === 'platelet') {
+        const frags = [
+          { x: cx - 22, y: cy - 12, r: 22 },
+          { x: cx + 26, y: cy - 8, r: 20 },
+          { x: cx, y: cy + 24, r: 24 }
+        ];
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 85, cy - 40); ctx.lineTo(cx + 85, cy + 45);
+        ctx.moveTo(cx - 75, cy + 50); ctx.lineTo(cx + 80, cy - 35);
+        ctx.stroke();
+
+        frags.forEach(f => {
+          ctx.beginPath();
+          for (let i = 0; i <= 16; i++) {
+            const a = (i / 16) * Math.PI * 2;
+            const spike = f.r + (i % 2 === 0 ? 7 : -3);
+            const px = f.x + Math.cos(a + appState.animTime * 0.6) * spike;
+            const py = f.y + Math.sin(a + appState.animTime * 0.6) * spike;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.45)';
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      } else if (type === 'plasma') {
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+        ctx.fillRect(16, 16, W - 32, H - 32);
+
+        const solutes = [
+          { x: cx - 55, y: cy - 30, r: 16, col: '#fbbf24', lbl: 'Albumin' },
+          { x: cx + 52, y: cy - 22, r: 14, col: '#38bdf8', lbl: 'Globulin' },
+          { x: cx - 35, y: cy + 38, r: 10, col: '#34d399', lbl: 'Glucose' },
+          { x: cx + 38, y: cy + 36, r: 11, col: '#f472b6', lbl: 'HCO₃⁻' },
+          { x: cx, y: cy - 5, r: 18, col: '#fb7185', lbl: 'Fibrinogen' }
+        ];
+        solutes.forEach((s, i) => {
+          const dy = Math.sin(appState.animTime * 2 + i) * 4;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y + dy, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.col + '44';
+          ctx.fill();
+          ctx.strokeStyle = s.col;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '700 9.5px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(s.lbl, s.x, s.y + dy + 3);
+        });
+      }
+
+      const hotspots = CELL_DATA[type].hotspots;
+      hotspots.forEach((hs, idx) => {
+        const hx = hs.x * W;
+        const hy = hs.y * H;
+        const isSel = idx === appState.selectedHotspotIdx;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(hx, hy, isSel ? 11 + pulse * 0.5 : 8, 0, Math.PI * 2);
+        ctx.fillStyle = isSel ? 'rgba(244, 63, 94, 0.35)' : 'rgba(56, 189, 248, 0.25)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(hx, hy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = isSel ? '#f43f5e' : '#38bdf8';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${idx + 1}`, hx, hy + 3.5);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    // --- UNKNOWN BLOOD SAMPLES DIAGNOSTIC LAB ---
+    const SMEAR_SAMPLES = [
+      {
+        id: 'Patient #A-104 • 400x Oil Immersion',
+        type: 'sickle',
+        clinical: 'A 19-year-old presents with severe episodic musculoskeletal pain, fatigue, and mild jaundice. Microscopic examination shows rigid, crescent/sickle-shaped erythrocytes alongside normal biconcave cells.',
+        rbcStat: 'Low (Hb 7.8 g/dL)',
+        wbcStat: 'Normal (8.2 ×10⁹/L)',
+        pltStat: 'Normal (260 ×10⁹/L)',
+        options: [
+          'Sickle Cell Anemia (HbS Mutation)',
+          'Iron-Deficiency Anemia',
+          'Acute Bacterial Leukocytosis',
+          'Thrombocytopenia'
+        ],
+        correctIdx: 0,
+        explanation: 'Correct! A point mutation in the β-globin gene (Glu → Val) causes deoxygenated Hemoglobin S to polymerize into rigid fibers, distorting RBCs into crescent shapes that block capillaries and hemolyze prematurely.'
+      },
+      {
+        id: 'Patient #B-209 • 400x Oil Immersion',
+        type: 'iron_def',
+        clinical: 'A 28-year-old reports chronic fatigue, pallor, and shortness of breath on exertion. The blood film reveals unusually small (microcytic) erythrocytes with enlarged pale centers (hypochromic).',
+        rbcStat: 'Low (Hb 8.4 g/dL, Low MCV)',
+        wbcStat: 'Normal (6.9 ×10⁹/L)',
+        pltStat: 'Normal (310 ×10⁹/L)',
+        options: [
+          'Chronic Lymphocytic Leukemia',
+          'Iron-Deficiency Anemia (Microcytic Hypochromic)',
+          'Sickle Cell Anemia',
+          'Acute Bacterial Infection'
+        ],
+        correctIdx: 1,
+        explanation: 'Correct! Without sufficient Fe²⁺ ions to synthesize heme groups, erythroblasts produce smaller RBCs containing less hemoglobin—resulting in central pallor (hypochromia) and reduced O₂-carrying capacity.'
+      },
+      {
+        id: 'Patient #C-315 • 400x Oil Immersion',
+        type: 'bacterial',
+        clinical: 'A 34-year-old presents with high fever (39.4°C), productive cough, and localized inflammation. The smear shows a marked surge in multi-lobed granulocytes (neutrophils) with prominent cytoplasmic granules.',
+        rbcStat: 'Normal (Hb 14.1 g/dL)',
+        wbcStat: 'Markedly Elevated (24.5 ×10⁹/L)',
+        pltStat: 'Normal (290 ×10⁹/L)',
+        options: [
+          'Thrombocytopenia',
+          'Iron-Deficiency Anemia',
+          'Acute Bacterial Infection (Neutrophilic Leukocytosis)',
+          'Sickle Cell Trait'
+        ],
+        correctIdx: 2,
+        explanation: 'Correct! Bacterial toxins and inflammatory cytokines stimulate rapid bone marrow release of Neutrophils (multi-lobed nuclei) to phagocytose invading extracellular bacteria.'
+      },
+      {
+        id: 'Patient #D-412 • 400x Oil Immersion',
+        type: 'thrombocytopenia',
+        clinical: 'A 22-year-old presents with spontaneous petechiae (pinpoint skin bruises), frequent nosebleeds, and prolonged bleeding from minor cuts. RBCs and WBCs appear normal, but small purple cell fragments are nearly absent.',
+        rbcStat: 'Normal (Hb 13.6 g/dL)',
+        wbcStat: 'Normal (7.1 ×10⁹/L)',
+        pltStat: 'Critically Low (18 ×10⁹/L)',
+        options: [
+          'Thrombocytopenia (Platelet Deficiency)',
+          'Acute Bacterial Infection',
+          'Lymphocytic Leukemia',
+          'Iron-Deficiency Anemia'
+        ],
+        correctIdx: 0,
+        explanation: 'Correct! Severe depletion of Platelets (Thrombocytes) prevents formation of the primary platelet plug and impairs thromboplastin release needed to convert prothrombin to thrombin during blood clotting.'
+      },
+      {
+        id: 'Patient #E-518 • 400x Oil Immersion',
+        type: 'leukemia',
+        clinical: 'A 58-year-old presents with swollen lymph nodes, night sweats, and recurrent infections. The blood smear is crowded with immature mononuclear white blood cells featuring huge round nuclei and minimal cytoplasm.',
+        rbcStat: 'Moderately Low (Hb 10.2 g/dL)',
+        wbcStat: 'Extremely High (68.0 ×10⁹/L)',
+        pltStat: 'Low (95 ×10⁹/L)',
+        options: [
+          'Sickle Cell Anemia',
+          'Thrombocytopenia',
+          'Lymphocytic Leukemia (Lymphocytosis)',
+          'Iron-Deficiency Anemia'
+        ],
+        correctIdx: 2,
+        explanation: 'Correct! Uncontrolled clonal proliferation of abnormal Lymphocytes (large spherical nuclei, thin rim of cytoplasm) crowds out normal erythropoiesis and thrombopoiesis in the bone marrow.'
+      }
+    ];
+
+    function loadSmearSample(idx) {
+      appState.currentSmearIdx = idx;
+      const sample = SMEAR_SAMPLES[idx];
+
+      document.querySelectorAll('.smear-tab').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'smear-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow'
+          : 'smear-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+
+      document.getElementById('smear-patient-id').textContent = sample.id;
+      document.getElementById('smear-clinical-note').textContent = sample.clinical;
+      document.getElementById('smear-fbc-rbc').textContent = sample.rbcStat;
+      document.getElementById('smear-fbc-wbc').textContent = sample.wbcStat;
+      document.getElementById('smear-fbc-plt').textContent = sample.pltStat;
+
+      const fbBox = document.getElementById('diagnosis-feedback-box');
+      fbBox.classList.add('hidden');
+
+      const grid = document.getElementById('diagnosis-options-grid');
+      grid.innerHTML = sample.options.map((opt, optIdx) => `
+        <button onclick="checkDiagnosis(${optIdx})" class="diag-opt-btn text-left p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+          <span class="text-amber-400 font-bold mr-1.5">${String.fromCharCode(65 + optIdx)}.</span> ${opt}
+        </button>
+      `).join('');
+
+      generateSmearParticles(sample.type);
+    }
+
+    function generateSmearParticles(type) {
+      const cells = [];
+      let seed = type.split('').reduce((acc, c) => acc + c.charCodeAt(0), 17);
+      const rand = () => {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      };
+
+      const rbcCount = type === 'leukemia' ? 28 : 42;
+      for (let i = 0; i < rbcCount; i++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = Math.sqrt(rand()) * 0.84;
+        const isSickle = (type === 'sickle' && i % 3 === 0);
+        const isMicroHypo = (type === 'iron_def');
+        cells.push({
+          kind: isSickle ? 'sickle' : 'rbc',
+          x: 0.5 + Math.cos(ang) * dist * 0.5,
+          y: 0.5 + Math.sin(ang) * dist * 0.5,
+          rot: rand() * Math.PI * 2,
+          scale: isMicroHypo ? 0.72 : 1.0,
+          pale: isMicroHypo
+        });
+      }
+
+      const wbcCount = type === 'bacterial' ? 9 : (type === 'leukemia' ? 14 : 2);
+      for (let i = 0; i < wbcCount; i++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = Math.sqrt(rand()) * 0.78;
+        cells.push({
+          kind: type === 'leukemia' ? 'lymphocyte' : (type === 'bacterial' ? 'neutrophil' : (i % 2 === 0 ? 'neutrophil' : 'lymphocyte')),
+          x: 0.5 + Math.cos(ang) * dist * 0.5,
+          y: 0.5 + Math.sin(ang) * dist * 0.5,
+          rot: rand() * Math.PI * 2
+        });
+      }
+
+      const pltCount = type === 'thrombocytopenia' ? 1 : (type === 'leukemia' ? 5 : 16);
+      for (let i = 0; i < pltCount; i++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = Math.sqrt(rand()) * 0.85;
+        cells.push({
+          kind: 'platelet',
+          x: 0.5 + Math.cos(ang) * dist * 0.5,
+          y: 0.5 + Math.sin(ang) * dist * 0.5
+        });
+      }
+
+      appState.smearCells = cells;
+    }
+
+    function checkDiagnosis(selectedIdx) {
+      const sample = SMEAR_SAMPLES[appState.currentSmearIdx];
+      const fbBox = document.getElementById('diagnosis-feedback-box');
+      fbBox.classList.remove('hidden');
+
+      if (selectedIdx === sample.correctIdx) {
+        fbBox.className = 'rounded-xl p-3.5 border border-emerald-500/40 bg-emerald-950/50 text-emerald-200 text-xs leading-relaxed';
+        fbBox.innerHTML = `<strong class="text-emerald-400 block mb-1">✓ Accurate Diagnosis!</strong>${sample.explanation}`;
+      } else {
+        fbBox.className = 'rounded-xl p-3.5 border border-rose-500/40 bg-rose-950/50 text-rose-200 text-xs leading-relaxed';
+        fbBox.innerHTML = `<strong class="text-rose-400 block mb-1">✗ Re-examine the Blood Film:</strong>Look closely at the cell shapes, pallor, and relative counts in the FBC table above, then try again.`;
+      }
+    }
+
+    function renderSmearCanvas() {
+      const canvas = document.getElementById('smear-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W / 2);
+      bgGrad.addColorStop(0, '#362333');
+      bgGrad.addColorStop(1, '#1a1019');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const drift = Math.sin(appState.animTime * 0.8) * 1.5;
+
+      appState.smearCells.forEach((c, idx) => {
+        const cx = c.x * W + (idx % 2 === 0 ? drift : -drift);
+        const cy = c.y * H + (idx % 3 === 0 ? -drift : drift);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (c.rot) ctx.rotate(c.rot);
+
+        if (c.kind === 'rbc') {
+          const r = 11 * (c.scale || 1);
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = c.pale ? '#f87171' : '#dc2626';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(0, 0, r * (c.pale ? 0.62 : 0.36), 0, Math.PI * 2);
+          ctx.fillStyle = c.pale ? '#fecaca' : '#991b1b';
+          ctx.fill();
+        } else if (c.kind === 'sickle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, -0.4, Math.PI + 0.4, false);
+          ctx.quadraticCurveTo(0, 3, Math.cos(-0.4) * 13, Math.sin(-0.4) * 13);
+          ctx.fillStyle = '#b91c1c';
+          ctx.fill();
+          ctx.strokeStyle = '#fca5a5';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        } else if (c.kind === 'neutrophil') {
+          ctx.beginPath();
+          ctx.arc(0, 0, 16, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
+          ctx.fill();
+          ctx.fillStyle = '#4c1d95';
+          ctx.beginPath();
+          ctx.arc(-5, -4, 4.5, 0, Math.PI * 2);
+          ctx.arc(5, -3, 4.2, 0, Math.PI * 2);
+          ctx.arc(0, 5, 4.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (c.kind === 'lymphocyte') {
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fillStyle = '#bae6fd';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#312e81';
+          ctx.fill();
+        } else if (c.kind === 'platelet') {
+          ctx.beginPath();
+          ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#c084fc';
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    /**
+     * ============================================================================
+     * MODULE 2: FULL-BODY HUMAN CIRCULATORY SYSTEM & DRAINAGE ROUTES (iAL)
+     * ============================================================================
+     */
+    const VESSEL_INFO = {
+      aorta: {
+        name: 'Aorta (Aortic Arch & Systemic Trunk)',
+        badge: 'Oxygenated • High Pressure (~120/80 mmHg)',
+        badgeType: 'oxy',
+        circuit: 'all',
+        desc: 'Arises from the Left Ventricle via the aortic semilunar valve, arching upward to supply the head/arms before descending through the thorax and abdomen to supply all systemic organs.',
+        origin: 'Left Ventricle of the Heart',
+        dest: 'Carotid, Subclavian, Hepatic, Mesenteric, Renal & Iliac Arteries',
+        struct: 'Thick tunica media rich in elastic fibers to stretch during ventricular systole and recoil during diastole.'
+      },
+      pulmonary_art: {
+        name: 'Pulmonary Artery (Trunk & Left/Right Branches)',
+        badge: 'Deoxygenated • Low Pressure (~25/8 mmHg)',
+        badgeType: 'deoxy',
+        circuit: 'pulmonary',
+        desc: 'Carries deoxygenated blood from the Right Ventricle to the alveolar capillary beds of the lungs for gas exchange. The ONLY artery in adults carrying deoxygenated blood.',
+        origin: 'Right Ventricle (via Pulmonary Semilunar Valve)',
+        dest: 'Pulmonary Alveolar Capillaries (Lungs)',
+        struct: 'Thinner smooth muscle wall than the Aorta because pulmonary vascular resistance is low, protecting delicate alveolar capillaries from edema.'
+      },
+      pulmonary_vein: {
+        name: 'Pulmonary Veins (Left & Right)',
+        badge: 'Oxygenated • Low Pressure (~8 mmHg)',
+        badgeType: 'oxy',
+        circuit: 'pulmonary',
+        desc: 'Returns freshly oxygenated blood from the pulmonary capillary beds of the lungs directly into the Left Atrium of the heart. The ONLY veins carrying oxygenated blood.',
+        origin: 'Pulmonary Alveolar Capillaries',
+        dest: 'Left Atrium of the Heart',
+        struct: 'Thin walls with wide lumen; lacks valves at the atrial junction.'
+      },
+      carotid: {
+        name: 'Carotid & Subclavian Arteries (Head & Upper Limbs)',
+        badge: 'Oxygenated • High Pressure',
+        badgeType: 'oxy',
+        circuit: 'head',
+        desc: 'Branch directly off the Aortic Arch to deliver oxygen and glucose continuously to the brain (Carotid) and upper limbs/shoulders (Subclavian).',
+        origin: 'Aortic Arch',
+        dest: 'Cerebral Capillaries & Upper Limb Capillaries',
+        struct: 'Contains baroreceptors in the carotid sinus that monitor arterial blood pressure.'
+      },
+      svc: {
+        name: 'Superior Vena Cava (Jugular & Subclavian Drainage)',
+        badge: 'Deoxygenated • Very Low Pressure (~2–5 mmHg)',
+        badgeType: 'deoxy',
+        circuit: 'head',
+        desc: 'Collects deoxygenated blood from the Jugular veins (draining the brain/head) and Subclavian veins (draining the arms) and empties directly into the Right Atrium.',
+        origin: 'Internal Jugular & Subclavian Veins',
+        dest: 'Right Atrium of the Heart',
+        struct: 'Wide lumen, thin tunica media; aided by gravity in upright posture.'
+      },
+      hepatic_art: {
+        name: 'Hepatic Artery',
+        badge: 'Oxygenated • High Pressure',
+        badgeType: 'oxy',
+        circuit: 'hepatic',
+        desc: 'Supplies oxygenated arterial blood from the descending aorta to the liver hepatocytes (~25% of hepatic blood flow, providing ~50% of the liver’s oxygen).',
+        origin: 'Coeliac Trunk (branch of Abdominal Aorta)',
+        dest: 'Liver Sinusoids (mixes with Hepatic Portal blood)',
+        struct: 'Muscular arteriole branches regulate arterial O₂ supply to liver lobules.'
+      },
+      hepatic_portal: {
+        name: 'Hepatic Portal Vein (Gut → Liver Drainage)',
+        badge: 'Deoxygenated & Nutrient-Rich • Low Pressure',
+        badgeType: 'portal',
+        circuit: 'hepatic',
+        desc: 'A unique portal vessel linking two capillary beds: drains absorbed glucose, amino acids, toxins, and drugs from the small intestine/stomach directly into the Liver before entering systemic circulation.',
+        origin: 'Mesenteric Capillaries (Stomach, Small Intestine, Spleen)',
+        dest: 'Liver Sinusoids (for glycogen storage, deamination & detoxification)',
+        struct: 'No valves; transports blood between two capillary networks without passing through the heart first.'
+      },
+      hepatic_vein: {
+        name: 'Hepatic Vein',
+        badge: 'Deoxygenated • Low Pressure',
+        badgeType: 'deoxy',
+        circuit: 'hepatic',
+        desc: 'Drains processed, detoxified, and glucose-regulated blood from the liver sinusoids into the Inferior Vena Cava.',
+        origin: 'Central Veins of Liver Lobules',
+        dest: 'Inferior Vena Cava → Right Atrium',
+        struct: 'Short, wide-lumen vein entering the IVC just below the diaphragm.'
+      },
+      renal: {
+        name: 'Renal Arteries & Renal Veins (Kidney Circulation)',
+        badge: 'High-Flow Filtration Circuit',
+        badgeType: 'oxy',
+        circuit: 'renal',
+        desc: 'Renal Arteries deliver ~20% of Cardiac Output at high pressure directly to the kidneys for glomerular ultrafiltration; Renal Veins return filtered, osmoregulated blood (lowest urea concentration) to the IVC.',
+        origin: 'Abdominal Aorta (Renal Artery)',
+        dest: 'Inferior Vena Cava (via Renal Vein)',
+        struct: 'Short wide Renal Artery preserves high hydrostatic pressure needed in glomeruli.'
+      },
+      ivc: {
+        name: 'Inferior Vena Cava & Iliac/Femoral Vessels',
+        badge: 'Deoxygenated • Very Low Pressure (~5 mmHg)',
+        badgeType: 'deoxy',
+        circuit: 'lower',
+        desc: 'Iliac and Femoral arteries supply the lower limbs; Femoral/Iliac veins merge into the Inferior Vena Cava, ascending through the abdomen and thorax to empty into the Right Atrium.',
+        origin: 'Lower Limbs (Iliac/Femoral), Renal Veins & Hepatic Vein',
+        dest: 'Right Atrium of the Heart',
+        struct: 'Equipped with semilunar venous valves and surrounded by skeletal muscles to prevent gravitational pooling.'
+      }
+    };
+
+    function setCircuitFilter(filter) {
+      appState.circuitFilter = filter;
+      document.querySelectorAll('.circuit-filter-btn').forEach(btn => {
+        btn.className = 'circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+      const activeBtn = document.getElementById(`filter-btn-${filter}`);
+      if (activeBtn) {
+        activeBtn.className = 'circuit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white shadow';
+      }
+
+      const map = {
+        all: 'aorta',
+        pulmonary: 'pulmonary_art',
+        head: 'carotid',
+        hepatic: 'hepatic_portal',
+        renal: 'renal',
+        lower: 'ivc'
+      };
+      selectVessel(map[filter] || 'aorta');
+    }
+
+    function selectVessel(id) {
+      appState.selectedVesselId = id;
+      const v = VESSEL_INFO[id];
+      if (!v) return;
+
+      document.getElementById('vessel-detail-name').textContent = v.name;
+      document.getElementById('vessel-detail-desc').textContent = v.desc;
+      document.getElementById('vessel-origin').textContent = v.origin;
+      document.getElementById('vessel-dest').textContent = v.dest;
+      document.getElementById('vessel-struct').textContent = v.struct;
+
+      const badge = document.getElementById('vessel-oxy-badge');
+      badge.textContent = v.badge;
+      if (v.badgeType === 'oxy') {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+      } else if (v.badgeType === 'portal') {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30';
+      }
+
+      renderVesselDirectory();
+    }
+
+    function renderVesselDirectory() {
+      const list = document.getElementById('vessel-directory-list');
+      list.innerHTML = Object.entries(VESSEL_INFO).map(([id, v]) => {
+        const isSel = id === appState.selectedVesselId;
+        const dotColor = v.badgeType === 'oxy' ? 'bg-rose-500' : (v.badgeType === 'portal' ? 'bg-purple-500' : 'bg-sky-500');
+        return `
+          <button onclick="selectVessel('${id}')" class="w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between transition ${isSel ? 'bg-slate-800 border-rose-500 text-white font-bold' : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800/70'}">
+            <span class="flex items-center gap-2 truncate">
+              <span class="w-2.5 h-2.5 rounded-full ${dotColor} flex-shrink-0"></span>
+              <span class="truncate">${v.name}</span>
+            </span>
+            <span class="text-[10px] text-slate-400 ml-2">Inspect →</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    const bodyCircCanvas = document.getElementById('body-circ-canvas');
+    let bodyHitboxes = [];
+
+    bodyCircCanvas.addEventListener('click', (e) => {
+      const rect = bodyCircCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      for (const hb of bodyHitboxes) {
+        if (x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h) {
+          selectVessel(hb.id);
+          break;
+        }
+      }
+    });
+
+    function initBodyParticles() {
+      appState.bodyParticles = [];
+      for (let i = 0; i < 48; i++) {
+        appState.bodyParticles.push({
+          t: Math.random(),
+          routeIdx: i % 8
+        });
+      }
+    }
+
+    function renderBodyCircCanvas(dt) {
+      const rect = bodyCircCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (bodyCircCanvas.width !== Math.floor(rect.width * dpr) || bodyCircCanvas.height !== Math.floor(rect.height * dpr)) {
+        bodyCircCanvas.width = Math.floor(rect.width * dpr);
+        bodyCircCanvas.height = Math.floor(rect.height * dpr);
+      }
+      const ctx = bodyCircCanvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      bodyHitboxes = [];
+
+      const cx = W * 0.5;
+      const pos = {
+        head:   { x: cx, y: H * 0.08, w: 130, h: 36, label: 'HEAD & BRAIN', sub: 'Cerebral Capillaries' },
+        lungs:  { x: cx, y: H * 0.22, w: 150, h: 38, label: 'LUNGS (ALVEOLI)', sub: 'Gas Exchange (O₂ / CO₂)' },
+        heart:  { x: cx, y: H * 0.39, w: 126, h: 64 },
+        liver:  { x: cx - W * 0.16, y: H * 0.57, w: 108, h: 40, label: 'LIVER', sub: 'Sinusoids & Detox' },
+        gut:    { x: cx + W * 0.16, y: H * 0.65, w: 112, h: 40, label: 'GUT (INTESTINE)', sub: 'Nutrient Absorption' },
+        kidney: { x: cx - W * 0.16, y: H * 0.76, w: 108, h: 38, label: 'KIDNEYS', sub: 'Ultrafiltration' },
+        limbs:  { x: cx, y: H * 0.92, w: 145, h: 38, label: 'LOWER LIMBS & TRUNK', sub: 'Systemic Capillaries' }
+      };
+
+      const artX = cx + 44;
+      const venX = cx - 44;
+      const f = appState.circuitFilter;
+      const alphaFor = (routeFilter) => (f === 'all' || f === routeFilter) ? 1.0 : 0.18;
+
+      const routes = [
+        {
+          id: 'pulmonary_art', filter: 'pulmonary', color: '#38bdf8', label: 'Pulmonary Artery',
+          pts: [[pos.heart.x - 24, pos.heart.y - 32], [pos.lungs.x - 45, pos.lungs.y + 19]]
+        },
+        {
+          id: 'pulmonary_vein', filter: 'pulmonary', color: '#f43f5e', label: 'Pulmonary Vein',
+          pts: [[pos.lungs.x + 45, pos.lungs.y + 19], [pos.heart.x + 24, pos.heart.y - 32]]
+        },
+        {
+          id: 'carotid', filter: 'head', color: '#f43f5e', label: 'Carotid / Subclavian Art.',
+          pts: [[pos.heart.x + 26, pos.heart.y - 10], [artX + 35, pos.heart.y - 10], [artX + 35, pos.head.y], [pos.head.x + 65, pos.head.y]]
+        },
+        {
+          id: 'svc', filter: 'head', color: '#38bdf8', label: 'Jugular & Sup. Vena Cava',
+          pts: [[pos.head.x - 65, pos.head.y], [venX - 35, pos.head.y], [venX - 35, pos.heart.y - 12], [pos.heart.x - 26, pos.heart.y - 12]]
+        },
+        {
+          id: 'aorta', filter: 'lower', color: '#f43f5e', label: 'Aorta & Iliac Artery',
+          pts: [[pos.heart.x + 26, pos.heart.y + 14], [artX + 42, pos.heart.y + 14], [artX + 42, pos.limbs.y], [pos.limbs.x + 72, pos.limbs.y]]
+        },
+        {
+          id: 'ivc', filter: 'lower', color: '#38bdf8', label: 'Iliac Vein & Inf. Vena Cava',
+          pts: [[pos.limbs.x - 72, pos.limbs.y], [venX - 42, pos.limbs.y], [venX - 42, pos.heart.y + 14], [pos.heart.x - 26, pos.heart.y + 14]]
+        },
+        {
+          id: 'hepatic_portal', filter: 'hepatic', color: '#c084fc', label: 'Hepatic Portal Vein',
+          pts: [[pos.gut.x - 56, pos.gut.y], [pos.liver.x + 54, pos.liver.y + 8]]
+        },
+        {
+          id: 'hepatic_vein', filter: 'hepatic', color: '#38bdf8', label: 'Hepatic Vein',
+          pts: [[pos.liver.x - 54, pos.liver.y], [venX - 42, pos.liver.y]]
+        }
+      ];
+
+      const branchLines = [
+        { id: 'hepatic_portal', filter: 'hepatic', color: '#f43f5e', pts: [[artX + 42, pos.gut.y], [pos.gut.x + 56, pos.gut.y]], lbl: 'Mesenteric Art.' },
+        { id: 'hepatic_art', filter: 'hepatic', color: '#f43f5e', pts: [[artX + 42, pos.liver.y - 8], [pos.liver.x + 54, pos.liver.y - 8]], lbl: 'Hepatic Art.' },
+        { id: 'renal', filter: 'renal', color: '#f43f5e', pts: [[artX + 42, pos.kidney.y - 6], [pos.kidney.x + 54, pos.kidney.y - 6]], lbl: 'Renal Art.' },
+        { id: 'renal', filter: 'renal', color: '#38bdf8', pts: [[pos.kidney.x - 54, pos.kidney.y + 6], [venX - 42, pos.kidney.y + 6]], lbl: 'Renal Vein' }
+      ];
+
+      routes.forEach(r => {
+        const alpha = alphaFor(r.filter);
+        const isSelected = appState.selectedVesselId === r.id;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = isSelected ? 5.5 : 3.5;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        if (isSelected) {
+          ctx.shadowColor = r.color;
+          ctx.shadowBlur = 12;
+        }
+        ctx.beginPath();
+        r.pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt[0], pt[1]);
+          else ctx.lineTo(pt[0], pt[1]);
+        });
+        ctx.stroke();
+
+        const midPt = r.pts[Math.floor(r.pts.length / 2)];
+        ctx.fillStyle = r.color;
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(r.label, midPt[0], midPt[1] - 7);
+        ctx.restore();
+
+        bodyHitboxes.push({ id: r.id, x: midPt[0] - 48, y: midPt[1] - 20, w: 96, h: 32 });
+      });
+
+      branchLines.forEach(b => {
+        const alpha = alphaFor(b.filter);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(b.pts[0][0], b.pts[0][1]);
+        ctx.lineTo(b.pts[1][0], b.pts[1][1]);
+        ctx.stroke();
+
+        const mx = (b.pts[0][0] + b.pts[1][0]) / 2;
+        const my = (b.pts[0][1] + b.pts[1][1]) / 2;
+        ctx.fillStyle = b.color;
+        ctx.font = '600 9.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.lbl, mx, my - 5);
+        ctx.restore();
+      });
+
+      appState.bodyParticles.forEach(p => {
+        if (appState.isPlaying) {
+          p.t += dt * 0.28 * appState.speed;
+          if (p.t > 1) p.t -= 1;
+        }
+        const r = routes[p.routeIdx];
+        const alpha = alphaFor(r.filter);
+        const pt = interpolatePolyline(r.pts, p.t);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(pt[0], pt[1], 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = r.color;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      drawBodyOrgan(ctx, pos.head, '#94a3b8');
+      drawBodyOrgan(ctx, pos.lungs, '#38bdf8');
+      drawBodyOrgan(ctx, pos.liver, '#c084fc');
+      drawBodyOrgan(ctx, pos.gut, '#fbbf24');
+      drawBodyOrgan(ctx, pos.kidney, '#34d399');
+      drawBodyOrgan(ctx, pos.limbs, '#94a3b8');
+
+      const hx = pos.heart.x - pos.heart.w / 2;
+      const hy = pos.heart.y - pos.heart.h / 2;
+      ctx.save();
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(hx, hy, pos.heart.w, pos.heart.h, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.fillRect(hx + 3, hy + 3, pos.heart.w / 2 - 4, pos.heart.h - 6);
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.25)';
+      ctx.fillRect(pos.heart.x + 1, hy + 3, pos.heart.w / 2 - 4, pos.heart.h - 6);
+
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pos.heart.x, hy + 4); ctx.lineTo(pos.heart.x, hy + pos.heart.h - 4);
+      ctx.moveTo(hx + 4, pos.heart.y); ctx.lineTo(hx + pos.heart.w - 4, pos.heart.y);
+      ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 10.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('RA', pos.heart.x - 28, pos.heart.y - 9);
+      ctx.fillText('LA', pos.heart.x + 28, pos.heart.y - 9);
+      ctx.fillText('RV', pos.heart.x - 28, pos.heart.y + 17);
+      ctx.fillText('LV', pos.heart.x + 28, pos.heart.y + 17);
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawBodyOrgan(ctx, o, borderCol) {
+      ctx.save();
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(o.x - o.w / 2, o.y - o.h / 2, o.w, o.h, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 10.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(o.label, o.x, o.y - 2);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 9px Inter, sans-serif';
+      ctx.fillText(o.sub, o.x, o.y + 11);
+      ctx.restore();
+    }
+
+    function interpolatePolyline(pts, t) {
+      if (pts.length < 2) return pts[0];
+      let totalLen = 0;
+      const segLens = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+        segLens.push(d);
+        totalLen += d;
+      }
+      let target = t * totalLen;
+      for (let i = 0; i < segLens.length; i++) {
+        if (target <= segLens[i]) {
+          const frac = segLens[i] === 0 ? 0 : target / segLens[i];
+          return [
+            pts[i][0] + (pts[i + 1][0] - pts[i][0]) * frac,
+            pts[i][1] + (pts[i + 1][1] - pts[i][1]) * frac
+          ];
+        }
+        target -= segLens[i];
+      }
+      return pts[pts.length - 1];
+    }
+
+    /**
+     * ============================================================================
+     * MODULE 3: HEMODYNAMICS, VESSEL STRUCTURE & PHYSIOLOGICAL SIMULATOR
+     * ============================================================================
+     */
+    function resetHemodynamics() {
+      document.getElementById('slider-elasticity').value = 100;
+      document.getElementById('slider-branching').value = 100;
+      document.getElementById('slider-lumen').value = 100;
+      document.getElementById('slider-valves').value = 100;
+      updateHemodynamics();
+    }
+
+    function updateHemodynamics() {
+      const elas = parseInt(document.getElementById('slider-elasticity').value);
+      const bran = parseInt(document.getElementById('slider-branching').value);
+      const lume = parseInt(document.getElementById('slider-lumen').value);
+      const valv = parseInt(document.getElementById('slider-valves').value);
+
+      appState.hemo = { elasticity: elas, branching: bran, lumen: lume, valves: valv };
+
+      document.getElementById('val-elasticity').textContent =
+        elas < 60 ? `${elas}% (Stiff / Arteriosclerotic)` : (elas > 105 ? `${elas}% (High Recoil)` : `${elas}% (Healthy)`);
+      document.getElementById('val-branching').textContent =
+        `${bran}% (~${Math.round(4500 * (bran / 100))} cm²)`;
+      document.getElementById('val-lumen').textContent =
+        lume < 85 ? `${lume}% (Vasoconstriction)` : (lume > 115 ? `${lume}% (Vasodilation)` : `${lume}% (Normal)`);
+      document.getElementById('val-valves').textContent =
+        valv < 60 ? `${valv}% (Incompetent Valves)` : (valv > 110 ? `${valv}% (Active Muscle Pump)` : `${valv}% (Intact)`);
+
+      const rFactor = lume / 100;
+      const resistance = Math.pow(1 / rFactor, 2.2);
+
+      const stiffFactor = (100 - elas) / 100;
+      const sysBP = Math.round(120 * Math.pow(resistance, 0.35) + stiffFactor * 38);
+      const diaBP = Math.round(80 * Math.pow(resistance, 0.32) - stiffFactor * 16);
+
+      const valveFactor = valv / 100;
+      const venousReturn = +(5.0 * Math.pow(valveFactor, 0.55) * Math.pow(rFactor, 0.25)).toFixed(1);
+      const afterloadPenalty = sysBP > 155 ? 0.92 : 1.0;
+      const cardiacOutput = +(venousReturn * afterloadPenalty).toFixed(1);
+
+      const areaFactor = bran / 100;
+      const capVelocity = +(0.05 * (cardiacOutput / 5.0) / areaFactor).toFixed(3);
+
+      document.getElementById('metric-bp').textContent = `${sysBP} / ${Math.max(45, diaBP)} mmHg`;
+      document.getElementById('metric-cap-vel').textContent = `${capVelocity} cm/s`;
+      document.getElementById('metric-vr').textContent = `${venousReturn} L/min`;
+      document.getElementById('metric-co').textContent = `${cardiacOutput} L/min`;
+
+      updatePhysiologicalCommentary(elas, bran, lume, valv, sysBP, diaBP, capVelocity, venousReturn, cardiacOutput);
+    }
+
+    function updatePhysiologicalCommentary(elas, bran, lume, valv, sysBP, diaBP, capVel, vr, co) {
+      const exBadge = document.getElementById('badge-exchange');
+      const exText = document.getElementById('text-exchange');
+      if (bran < 65) {
+        exBadge.textContent = 'Reduced Efficiency';
+        exBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-rose-500/20 text-rose-300';
+        exText.textContent = `Reduced capillary branching lowers total cross-sectional area, forcing capillary blood velocity up to ${capVel} cm/s. Shorter transit time and smaller surface area reduce diffusion efficiency (Fick's Law) for O₂, glucose, and CO₂.`;
+      } else if (lume > 120) {
+        exBadge.textContent = '↑ Tissue Fluid Filtration';
+        exBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300';
+        exText.textContent = `Arteriolar vasodilation increases blood flow into capillary beds and raises capillary hydrostatic pressure above plasma oncotic pressure (~3.3 kPa), increasing ultrafiltration of tissue fluid (risk of localized edema if lymphatic drainage is exceeded).`;
+      } else if (lume < 75) {
+        exBadge.textContent = 'Restricted Perfusion';
+        exBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300';
+        exText.textContent = `Arteriolar vasoconstriction restricts blood entry into downstream capillaries, lowering capillary hydrostatic pressure so net oncotic reabsorption exceeds filtration, conserving plasma volume at the expense of tissue perfusion.`;
+      } else {
+        exBadge.textContent = 'Optimal Exchange';
+        exBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300';
+        exText.textContent = `Extensive capillary branching creates a vast total cross-sectional area, slowing velocity to ${capVel} cm/s. Long transit time across the 1-cell-thick endothelium maximizes diffusion (Fick's Law), while balanced hydrostatic vs. oncotic pressure regulates tissue fluid formation.`;
+      }
+
+      const vrBadge = document.getElementById('badge-vr');
+      const vrText = document.getElementById('text-vr');
+      if (valv < 60) {
+        vrBadge.textContent = `Impaired (${vr} L/min)`;
+        vrBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-rose-500/20 text-rose-300';
+        vrText.textContent = `Incompetent semilunar venous valves allow gravitational backflow and blood pooling in lower-limb veins (varicose veins). Because venous pressure is already very low (~5–10 mmHg), loss of one-way valve closure sharply decreases Venous Return to ${vr} L/min.`;
+      } else if (valv > 110) {
+        vrBadge.textContent = `Enhanced (${vr} L/min)`;
+        vrBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300';
+        vrText.textContent = `Rhythmic skeletal muscle contractions compress deep veins while intact semilunar valves prevent retrograde flow, propelling blood rapidly toward the Right Atrium (${vr} L/min) alongside the thoracic respiratory pump.`;
+      } else {
+        vrBadge.textContent = `Normal (${vr} L/min)`;
+        vrBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-sky-500/20 text-sky-300';
+        vrText.textContent = `Despite low venous pressure (~5–10 mmHg), wide venous lumens offer minimal resistance while intact semilunar valves prevent backflow, maintaining steady Venous Return (${vr} L/min) via the skeletal muscle and respiratory pumps.`;
+      }
+
+      const coBadge = document.getElementById('badge-co');
+      const coText = document.getElementById('text-co');
+      if (valv < 60) {
+        coBadge.textContent = `Decreased (${co} L/min)`;
+        coBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-rose-500/20 text-rose-300';
+        coText.textContent = `Lower Venous Return reduces ventricular filling (End-Diastolic Volume). Via the Frank-Starling mechanism, reduced stretch of cardiac muscle fibers weakens contraction force, lowering Stroke Volume and reducing Cardiac Output (HR × SV) to ${co} L/min.`;
+      } else if (elas < 55 || lume < 70) {
+        coBadge.textContent = `High Afterload (${co} L/min)`;
+        coBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300';
+        coText.textContent = `Stiff arterial walls (loss of elastic recoil) or vasoconstriction elevate systolic pressure (${sysBP} mmHg / afterload). The Left Ventricle must contract harder to open the aortic semilunar valve, increasing myocardial workload while maintaining ${co} L/min.`;
+      } else {
+        coBadge.textContent = `Balanced (${co} L/min)`;
+        coBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300';
+        coText.textContent = `Through the Frank-Starling mechanism, Cardiac Output (CO = HR × SV = ${co} L/min) automatically matches Venous Return (${vr} L/min). Arterial elastic recoil smooths pulsatile ventricular ejection into continuous peripheral flow.`;
+      }
+    }
+
+    function renderHemoFlowCanvas(dt) {
+      const canvas = document.getElementById('hemo-flow-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const { elasticity, branching, lumen, valves } = appState.hemo;
+      const cy = H * 0.48;
+      const zoneW = W / 5;
+      const zones = [
+        { name: 'ELASTIC ARTERY', sub: 'Thick Elastic Tunica Media', x: 0, w: zoneW },
+        { name: 'ARTERIOLE', sub: 'Smooth Muscle Ring', x: zoneW, w: zoneW },
+        { name: 'CAPILLARY BED', sub: '1-Cell Endothelium', x: zoneW * 2, w: zoneW },
+        { name: 'VENULE', sub: 'Thin Wall, Collecting', x: zoneW * 3, w: zoneW },
+        { name: 'VEIN (+ VALVES)', sub: 'Wide Lumen, Semilunar Valves', x: zoneW * 4, w: zoneW }
+      ];
+
+      zones.forEach(z => {
+        ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(z.x, 12); ctx.lineTo(z.x, H - 12);
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(z.name, z.x + z.w / 2, 22);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 8.5px Inter, sans-serif';
+        ctx.fillText(z.sub, z.x + z.w / 2, H - 10);
+      });
+
+      const pulseWave = Math.sin(appState.animTime * 4.5) * (elasticity / 100) * 5;
+      drawTubeSegment(ctx, 8, zoneW, cy, 22 + pulseWave, 14, '#f43f5e', '#fb7185');
+      drawTubeSegment(ctx, zoneW, zoneW * 2, cy, 14 * (lumen / 100), 11, '#fb923c', '#fdba74');
+
+      const capCount = Math.max(2, Math.min(7, Math.round(5 * (branching / 100))));
+      const spread = 58 * (branching / 100);
+      for (let c = 0; c < capCount; c++) {
+        const frac = capCount === 1 ? 0 : (c / (capCount - 1)) - 0.5;
+        const capY = cy + frac * spread * 2;
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(zoneW * 2, cy);
+        ctx.bezierCurveTo(zoneW * 2.3, capY, zoneW * 2.7, capY, zoneW * 3, cy);
+        ctx.stroke();
+      }
+
+      drawTubeSegment(ctx, zoneW * 3, zoneW * 4, cy, 18, 5, '#38bdf8', '#7dd3fc');
+      const veinLumenHalf = 28;
+      drawTubeSegment(ctx, zoneW * 4, W - 8, cy, veinLumenHalf, 4, '#0284c7', '#38bdf8');
+
+      const valveX = zoneW * 4.5;
+      const valveOpen = Math.sin(appState.animTime * 4.5) > -0.2;
+      const flapAngle = valves < 55 ? 0.55 : (valveOpen ? 0.25 : 1.05);
+
+      ctx.save();
+      ctx.strokeStyle = valves < 55 ? '#f43f5e' : '#e0f2fe';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(valveX - 10, cy - veinLumenHalf);
+      ctx.lineTo(valveX - 10 + Math.cos(flapAngle) * 24, cy - veinLumenHalf + Math.sin(flapAngle) * 24);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(valveX - 10, cy + veinLumenHalf);
+      ctx.lineTo(valveX - 10 + Math.cos(flapAngle) * 24, cy + veinLumenHalf - Math.sin(flapAngle) * 24);
+      ctx.stroke();
+      ctx.restore();
+
+      if (appState.hemoParticles.length === 0) {
+        for (let i = 0; i < 36; i++) {
+          appState.hemoParticles.push({ x: (i / 36) * W, lane: (i % 5) - 2 });
+        }
+      }
+
+      appState.hemoParticles.forEach(p => {
+        if (appState.isPlaying) {
+          let localSpeed = 120;
+          if (p.x < zoneW) {
+            localSpeed = 165 * (lumen / 100);
+          } else if (p.x < zoneW * 2) {
+            localSpeed = 110 * (lumen / 100);
+          } else if (p.x < zoneW * 3) {
+            localSpeed = 24 / (branching / 100);
+          } else if (p.x < zoneW * 4) {
+            localSpeed = 55 * (valves / 100);
+          } else {
+            const backflow = valves < 55 && !valveOpen ? -35 : 0;
+            localSpeed = 75 * (valves / 100) + backflow;
+          }
+
+          p.x += localSpeed * dt * appState.speed;
+          if (p.x > W - 8) p.x = 8;
+          if (p.x < 8) p.x = W - 8;
+        }
+
+        let py = cy + p.lane * 5;
+        let col = '#f43f5e';
+        if (p.x >= zoneW * 2 && p.x < zoneW * 3) {
+          const capIdx = Math.abs(p.lane) % capCount;
+          const frac = capCount === 1 ? 0 : (capIdx / (capCount - 1)) - 0.5;
+          const capY = cy + frac * spread * 2;
+          const tCap = (p.x - zoneW * 2) / zoneW;
+          py = cy + (capY - cy) * Math.sin(tCap * Math.PI);
+          col = tCap < 0.5 ? '#fb7185' : '#60a5fa';
+        } else if (p.x >= zoneW * 3) {
+          col = '#38bdf8';
+          py = cy + p.lane * 7;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, py, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      });
+
+      ctx.restore();
+    }
+
+    function drawTubeSegment(ctx, x1, x2, cy, lumenHalf, wallThick, fillCol, wallCol) {
+      ctx.save();
+      ctx.fillStyle = wallCol + '44';
+      ctx.fillRect(x1, cy - lumenHalf - wallThick, x2 - x1, (lumenHalf + wallThick) * 2);
+      ctx.fillStyle = fillCol + '33';
+      ctx.fillRect(x1, cy - lumenHalf, x2 - x1, lumenHalf * 2);
+      ctx.strokeStyle = wallCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, cy - lumenHalf); ctx.lineTo(x2, cy - lumenHalf);
+      ctx.moveTo(x1, cy + lumenHalf); ctx.lineTo(x2, cy + lumenHalf);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderHemoGraphCanvas() {
+      const canvas = document.getElementById('hemo-graph-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const { elasticity, branching, lumen, valves } = appState.hemo;
+      const pad = { top: 20, right: 16, bottom: 32, left: 30 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const labels = ['Aorta', 'Arteries', 'Arterioles', 'Capillaries', 'Venules', 'Veins'];
+      const n = labels.length;
+
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < n; i++) {
+        const x = pad.left + (i / (n - 1)) * plotW;
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top + plotH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 9.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(labels[i], x, H - 10);
+      }
+
+      const rFactor = lumen / 100;
+      const stiffShift = (100 - elasticity) * 0.18;
+      const areaFactor = branching / 100;
+      const valveFactor = valves / 100;
+
+      const pressurePts = [
+        Math.min(100, 82 + stiffShift),
+        Math.min(96, 76 * Math.pow(1 / rFactor, 0.3)),
+        38 * Math.pow(rFactor, 0.25),
+        18 * Math.pow(rFactor, 0.25),
+        10,
+        5 * (2 - valveFactor * 0.5)
+      ];
+
+      const velocityPts = [
+        85 * Math.pow(rFactor, 0.25),
+        62 * Math.pow(rFactor, 0.25),
+        28,
+        Math.max(3, 6 / areaFactor),
+        18 * valveFactor,
+        36 * valveFactor
+      ];
+
+      const areaPts = [
+        4,
+        8,
+        24 * rFactor,
+        Math.min(98, 72 * areaFactor),
+        28,
+        12
+      ];
+
+      drawHemoCurve(ctx, pressurePts, '#f43f5e', pad, plotW, plotH);
+      drawHemoCurve(ctx, velocityPts, '#38bdf8', pad, plotW, plotH);
+      drawHemoCurve(ctx, areaPts, '#34d399', pad, plotW, plotH);
+
+      ctx.restore();
+    }
+
+    function drawHemoCurve(ctx, pts, color, pad, plotW, plotH) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      pts.forEach((val, i) => {
+        const x = pad.left + (i / (pts.length - 1)) * plotW;
+        const y = pad.top + plotH - (Math.max(0, Math.min(100, val)) / 100) * plotH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      pts.forEach((val, i) => {
+        const x = pad.left + (i / (pts.length - 1)) * plotW;
+        const y = pad.top + plotH - (Math.max(0, Math.min(100, val)) / 100) * plotH;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    /**
+     * ============================================================================
+     * MODULE 4 (NEW): TISSUE FLUID FORMATION, LYMPHATIC DRAINAGE & EDEMA SIMULATOR
+     * ============================================================================
+     */
+    function applyEdemaPreset(presetName) {
+      // Update preset button visual state
+      document.querySelectorAll('.edema-preset-btn').forEach(btn => {
+        btn.className = 'edema-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+      const activeBtn = document.getElementById(`edema-preset-${presetName}`);
+      if (activeBtn) {
+        activeBtn.className = 'edema-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow';
+      }
+
+      const slPb = document.getElementById('slider-tf-pb');
+      const slPsi = document.getElementById('slider-tf-psi');
+      const slPerm = document.getElementById('slider-tf-perm');
+      const slLymph = document.getElementById('slider-tf-lymph');
+
+      if (presetName === 'normal') {
+        slPb.value = 4.3;
+        slPsi.value = 3.3;
+        slPerm.value = 100;
+        slLymph.value = 100;
+      } else if (presetName === 'hypertension') {
+        slPb.value = 6.2;
+        slPsi.value = 3.3;
+        slPerm.value = 100;
+        slLymph.value = 100;
+      } else if (presetName === 'kwashiorkor') {
+        slPb.value = 4.3;
+        slPsi.value = 1.6; // Low albumin -> less negative Ψ_blood (-1.6 kPa)
+        slPerm.value = 100;
+        slLymph.value = 100;
+      } else if (presetName === 'lymph_block') {
+        slPb.value = 4.3;
+        slPsi.value = 3.3;
+        slPerm.value = 100;
+        slLymph.value = 0;  // Blocked lymphatics
+      } else if (presetName === 'inflammation') {
+        slPb.value = 5.6;   // Arteriolar vasodilation raises P_B
+        slPsi.value = 3.3;
+        slPerm.value = 200; // Histamine widens endothelial gaps -> protein leak
+        slLymph.value = 100;
+      }
+
+      updateTissueFluid();
+    }
+
+    /**
+     * Computes Starling forces along capillary x in [0..1] (0 = arteriole, 1 = venule)
+     */
+    function getStarlingMetrics() {
+      const pbArt = parseFloat(document.getElementById('slider-tf-pb').value); // kPa (e.g., 4.3)
+      const psiBloodMag = parseFloat(document.getElementById('slider-tf-psi').value); // kPa (e.g., 3.3 -> Ψ_blood = -3.3)
+      const perm = parseInt(document.getElementById('slider-tf-perm').value); // 100..220%
+      const lymph = parseInt(document.getElementById('slider-tf-lymph').value); // 0..120%
+
+      // Hydrostatic pressure drops linearly along capillary to ~37% of arteriole value due to friction
+      const pbVen = +(pbArt * 0.37).toFixed(2);
+
+      // Leaked plasma proteins when permeability > 100% make tissue fluid water potential more negative,
+      // reducing the effective inward osmotic gradient (|ΔΨ| = |Ψ_blood - Ψ_tissue|)
+      const leakPenalty = ((perm - 100) / 120) * 1.3; // up to 1.3 kPa loss of osmotic pull
+      const effectiveOncoticPull = Math.max(0.5, +(psiBloodMag - leakPenalty).toFixed(2));
+
+      // Crossover fraction x* where P_B(x*) = effectiveOncoticPull
+      // P_B(x) = pbArt - (pbArt - pbVen) * x
+      let crossoverX = (pbArt - effectiveOncoticPull) / Math.max(0.01, pbArt - pbVen);
+      crossoverX = Math.max(0, Math.min(1, crossoverX));
+
+      // Integrate net filtration (where P_B > effectiveOncoticPull) vs net reabsorption (where effectiveOncoticPull > P_B)
+      let filtIntegral = 0;
+      let reabIntegral = 0;
+      const steps = 50;
+      for (let i = 0; i < steps; i++) {
+        const x = (i + 0.5) / steps;
+        const pb = pbArt - (pbArt - pbVen) * x;
+        const net = pb - effectiveOncoticPull;
+        if (net > 0) filtIntegral += net / steps;
+        else reabIntegral += (-net) / steps;
+      }
+
+      // Scale to realistic physiological daily liters (~20 L/day filtered, ~18 L/day reabsorbed, ~2 L/day lymph)
+      const scaleFactor = 14.8;
+      const filtLiters = +(filtIntegral * scaleFactor).toFixed(1);
+      const reabLiters = +(reabIntegral * scaleFactor).toFixed(1);
+      const rawExcess = Math.max(0, filtLiters - reabLiters);
+
+      // Max lymphatic clearance capacity (~2.4 L/day at 100% efficiency)
+      const maxLymphClearance = 2.4 * (lymph / 100);
+      const actualLymphDrain = +Math.min(rawExcess, maxLymphClearance).toFixed(1);
+      const netAccumulation = +(filtLiters - reabLiters - actualLymphDrain).toFixed(1);
+
+      return {
+        pbArt,
+        pbVen,
+        psiBloodMag,
+        effectiveOncoticPull,
+        perm,
+        lymph,
+        crossoverX,
+        filtLiters,
+        reabLiters,
+        actualLymphDrain,
+        netAccumulation
+      };
+    }
+
+    function updateTissueFluid() {
+      const m = getStarlingMetrics();
+      appState.tf = { ...appState.tf, ...m };
+
+      // Update Slider Readout Badges
+      const mmHgArt = Math.round(m.pbArt * 7.5);
+      document.getElementById('val-tf-pb').textContent = `${m.pbArt.toFixed(1)} kPa (${mmHgArt} mmHg)`;
+
+      const psiStatus = m.psiBloodMag < 2.3 ? 'Low Albumin!' : (m.psiBloodMag > 3.8 ? 'High Albumin' : 'Normal');
+      document.getElementById('val-tf-psi').textContent = `-${m.psiBloodMag.toFixed(1)} kPa (${psiStatus})`;
+
+      document.getElementById('val-tf-perm').textContent =
+        m.perm > 140 ? `${m.perm}% (Leaky / Inflamed)` : (m.perm > 100 ? `${m.perm}% (Elevated)` : 'Normal (Tight Gaps)');
+
+      document.getElementById('val-tf-lymph').textContent =
+        m.lymph === 0 ? '0% (Blocked!)' : (m.lymph < 60 ? `${m.lymph}% (Impaired)` : `${m.lymph}% (Patent)`);
+
+      // Net Filtration Pressure (NFP = P_H - |ΔΨ|) at Arteriole and Venule ends
+      const nfpArtKpa = +(m.pbArt - m.effectiveOncoticPull).toFixed(1);
+      const nfpVenKpa = +(m.pbVen - m.effectiveOncoticPull).toFixed(1);
+      const nfpArtMmHg = (nfpArtKpa * 7.5).toFixed(1);
+      const nfpVenMmHg = (nfpVenKpa * 7.5).toFixed(1);
+
+      const nfpArtEl = document.getElementById('tf-nfp-art');
+      const nfpVenEl = document.getElementById('tf-nfp-ven');
+      nfpArtEl.textContent = `${nfpArtKpa >= 0 ? '+' : ''}${nfpArtKpa.toFixed(1)} kPa (${nfpArtKpa >= 0 ? '+' : ''}${nfpArtMmHg} mmHg)`;
+      nfpVenEl.textContent = `${nfpVenKpa >= 0 ? '+' : ''}${nfpVenKpa.toFixed(1)} kPa (${nfpVenKpa >= 0 ? '+' : ''}${nfpVenMmHg} mmHg)`;
+      nfpVenEl.className = nfpVenKpa >= 0
+        ? 'text-xs sm:text-sm font-extrabold text-rose-400 tabular-nums'
+        : 'text-xs sm:text-sm font-extrabold text-teal-400 tabular-nums';
+
+      // Update Quantitative Metrics & Tissue Fluid Volume Gauge
+      document.getElementById('tf-metric-out').textContent = `Ultrafiltration: ${m.filtLiters.toFixed(1)} L/day`;
+      document.getElementById('tf-metric-in').textContent = `Reabsorption: ${m.reabLiters.toFixed(1)} L/day`;
+
+      const netEl = document.getElementById('tf-metric-net');
+      const volBar = document.getElementById('tf-volume-bar');
+      const statusPill = document.getElementById('edema-status-pill');
+      const diagBadge = document.getElementById('edema-diag-badge');
+      const diagExp = document.getElementById('edema-diag-explanation');
+
+      // Update target visual swelling level & volume gauge percentage
+      if (m.netAccumulation > 0.6) {
+        appState.tf.targetSwelling = Math.min(0.95, 0.35 + (m.netAccumulation / 12) * 0.6);
+        const volPct = Math.min(100, Math.round(100 + m.netAccumulation * 7.5));
+        const barWidth = Math.min(100, Math.round(35 + (m.netAccumulation / 10) * 65));
+
+        volBar.style.width = `${barWidth}%`;
+        volBar.className = 'h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-300';
+
+        netEl.textContent = `${volPct}% (+${m.netAccumulation.toFixed(1)} L/day EDEMA)`;
+        netEl.className = 'font-extrabold text-rose-400 tabular-nums';
+
+        statusPill.textContent = `EDEMA DETECTED (+${m.netAccumulation.toFixed(1)} L/day Excess)`;
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse';
+
+        diagBadge.textContent = 'EDEMA ACTIVE';
+        diagBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-rose-500/20 text-rose-300';
+
+        // Dynamic Pathophysiological Explanation based on dominant cause
+        if (m.lymph < 40) {
+          diagExp.innerHTML = `<strong>Lymphedema (Lymphatic Obstruction):</strong> Even though capillary filtration and reabsorption are normal, blocked lymphatic vessels cannot drain the ~10–15% excess tissue fluid and leaked proteins. Fluid accumulates in the interstitial space, causing tissue swelling.`;
+        } else if (m.perm > 140) {
+          diagExp.innerHTML = `<strong>Inflammatory Edema (Histamine Response):</strong> Arteriolar vasodilation elevates P<sub>H</sub> (${m.pbArt.toFixed(1)} kPa) while widened endothelial gaps allow plasma proteins (albumin) to leak into tissue fluid. This lowers tissue fluid water potential (Ψ<sub>tissue</sub>), weakening osmotic reabsorption and causing localized swelling.`;
+        } else if (m.psiBloodMag < 2.3) {
+          diagExp.innerHTML = `<strong>Hypoproteinemic Edema (e.g., Kwashiorkor / Liver Failure):</strong> Low plasma albumin makes blood water potential less negative (Ψ<sub>blood</sub> = -${m.psiBloodMag.toFixed(1)} kPa). The reduced inward osmotic gradient fails to reabsorb water at the venule end, causing severe fluid retention in tissue spaces.`;
+        } else {
+          diagExp.innerHTML = `<strong>Hydrostatic Edema (High Blood Pressure / Venous Congestion):</strong> Elevated capillary hydrostatic pressure (P<sub>H</sub> = ${m.pbArt.toFixed(1)} kPa) pushes the filtration–reabsorption crossover point far toward the venule end (${Math.round(m.crossoverX * 100)}% along capillary). Ultrafiltration overwhelms osmotic reabsorption and lymphatic drainage.`;
+        }
+      } else if (m.netAccumulation < -0.5) {
+        appState.tf.targetSwelling = 0.14;
+        const volPct = Math.max(70, Math.round(100 + m.netAccumulation * 6));
+        volBar.style.width = '18%';
+        volBar.className = 'h-full bg-amber-400 transition-all duration-300';
+
+        netEl.textContent = `${volPct}% (${m.netAccumulation.toFixed(1)} L/day Net Absorption)`;
+        netEl.className = 'font-extrabold text-amber-400 tabular-nums';
+
+        statusPill.textContent = 'Interstitial Fluid Depletion';
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+
+        diagBadge.textContent = 'Fluid Shift to Blood';
+        diagBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300';
+        diagExp.innerHTML = `<strong>Autotransfusion / Dehydrated Interstitium:</strong> Low capillary hydrostatic pressure (e.g., during blood loss/hypotension) or very negative blood water potential causes osmotic reabsorption to exceed filtration along most of the capillary, drawing interstitial fluid into the plasma.`;
+      } else {
+        appState.tf.targetSwelling = 0.30;
+        volBar.style.width = '35%';
+        volBar.className = 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300';
+
+        netEl.textContent = `100% (Balanced • 0.0 L/day net)`;
+        netEl.className = 'font-extrabold text-emerald-400 tabular-nums';
+
+        statusPill.textContent = 'Balanced Tissue Fluid Volume';
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+
+        diagBadge.textContent = 'No Edema';
+        diagBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300';
+        diagExp.innerHTML = `<strong>Dynamic Equilibrium:</strong> ~85–90% of filtered water returns to the venule end via osmosis driven by retained plasma albumin (Ψ<sub>blood</sub> = -${m.psiBloodMag.toFixed(1)} kPa), while the remaining ~10–15% (~2 L/day) drains smoothly into blind-ended lymphatic capillaries.`;
+      }
+    }
+
+    function initTissueFluidParticles() {
+      const pts = [];
+      for (let i = 0; i < 40; i++) {
+        pts.push({
+          kind: i % 5 === 0 ? 'rbc' : (i % 4 === 0 ? 'albumin' : 'solute'),
+          x: Math.random(),
+          yOff: (Math.random() - 0.5) * 0.7,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      appState.tf.particles = pts;
+    }
+
+    function renderTissueFluidCanvas(dt) {
+      const canvas = document.getElementById('tissue-fluid-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const m = appState.tf;
+      if (m.targetSwelling === undefined) m.targetSwelling = 0.30;
+      m.swellingLevel += (m.targetSwelling - m.swellingLevel) * 0.08;
+
+      // Layout Regions:
+      // Top Band (y: 26..96): Blood Capillary (Arteriole Left -> Venule Right)
+      // Middle Band (y: 96..250): Interstitial Space (Tissue Fluid + Tissue Cells)
+      // Bottom Band (y: 265..320): Blind-ended Lymphatic Capillary
+      const capTop = 32;
+      const capH = 62;
+      const capMidY = capTop + capH / 2;
+      const padX = 24;
+      const capW = W - padX * 2;
+
+      // 1. Interstitial Tissue Fluid Background Tint (intensifies & expands with swellingLevel!)
+      const swellAlpha = 0.08 + m.swellingLevel * 0.28;
+      ctx.fillStyle = m.netAccumulation > 0.6
+        ? `rgba(244, 63, 94, ${swellAlpha * 0.65})`
+        : `rgba(6, 182, 212, ${swellAlpha})`;
+      ctx.fillRect(padX, capTop + capH, capW, H - capTop - capH - 12);
+
+      // 2. Draw Blood Capillary Tube with Oxygenation Gradient (Red -> Blue)
+      const capGrad = ctx.createLinearGradient(padX, 0, padX + capW, 0);
+      capGrad.addColorStop(0, 'rgba(244, 63, 94, 0.35)');
+      capGrad.addColorStop(0.5, 'rgba(168, 85, 247, 0.28)');
+      capGrad.addColorStop(1, 'rgba(56, 189, 248, 0.35)');
+      ctx.fillStyle = capGrad;
+      ctx.fillRect(padX, capTop, capW, capH);
+
+      // Endothelial Cell Walls with Fenestration Gaps (widen when permeability > 100%)
+      const gapSize = 4 + ((m.perm - 100) / 120) * 9;
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 3;
+      // Top solid endothelium
+      ctx.beginPath();
+      ctx.moveTo(padX, capTop); ctx.lineTo(padX + capW, capTop);
+      ctx.stroke();
+
+      // Bottom endothelium with gaps between endothelial cells
+      const segCount = 9;
+      const segW = capW / segCount;
+      for (let s = 0; s < segCount; s++) {
+        const sx = padX + s * segW;
+        ctx.beginPath();
+        ctx.moveTo(sx, capTop + capH);
+        ctx.lineTo(sx + segW - gapSize, capTop + capH);
+        ctx.stroke();
+      }
+
+      // Labels for Arteriole End, Crossover Point & Venule End
+      ctx.fillStyle = '#fda4af';
+      ctx.font = '800 10px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`ARTERIOLE END (P_H = ${m.pbArt.toFixed(1)} kPa)`, padX + 4, capTop - 8);
+
+      ctx.fillStyle = '#7dd3fc';
+      ctx.textAlign = 'right';
+      ctx.fillText(`VENULE END (P_H = ${m.pbVen.toFixed(1)} kPa)`, padX + capW - 4, capTop - 8);
+
+      // Dynamic Crossover Marker Line
+      const crossPx = padX + m.crossoverX * capW;
+      ctx.save();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(crossPx, capTop - 4);
+      ctx.lineTo(crossPx, capTop + capH + 55);
+      ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.font = '700 9.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Net Force = 0', crossPx, capTop + capH + 66);
+      ctx.restore();
+
+      // 3. Draw Ultrafiltration (Outward) & Osmotic Reabsorption (Inward) Arrows
+      const animPulse = Math.sin(appState.animTime * 4) * 3;
+      // Outward arrows left of crossover
+      for (let i = 0; i < 4; i++) {
+        const frac = (i + 0.5) / 4;
+        const ax = padX + frac * (m.crossoverX * capW);
+        if (ax < padX + 12 || ax > padX + capW - 12) continue;
+        const arrowLen = Math.min(44, 14 + (m.pbArt - m.effectiveOncoticPull) * 9) + animPulse;
+        drawVerticalForceArrow(ctx, ax, capTop + capH + 2, ax, capTop + capH + arrowLen, '#22d3ee', 'OUT');
+      }
+
+      // Inward arrows right of crossover
+      for (let i = 0; i < 4; i++) {
+        const frac = (i + 0.5) / 4;
+        const ax = crossPx + frac * ((1 - m.crossoverX) * capW);
+        if (ax < padX + 12 || ax > padX + capW - 12) continue;
+        const arrowLen = Math.min(44, 14 + (m.effectiveOncoticPull - m.pbVen) * 9) + animPulse;
+        drawVerticalForceArrow(ctx, ax, capTop + capH + arrowLen, ax, capTop + capH + 2, '#2dd4bf', 'IN');
+      }
+
+      // 4. Animate Blood Cells, Albumin & Solutes inside Capillary + Leaking Proteins
+      appState.tf.particles.forEach((p, idx) => {
+        if (appState.isPlaying) {
+          p.x += dt * 0.22 * appState.speed;
+          if (p.x > 1) p.x -= 1;
+        }
+        const px = padX + p.x * capW;
+        const py = capMidY + p.yOff * (capH - 16);
+
+        if (p.kind === 'rbc') {
+          ctx.beginPath();
+          ctx.ellipse(px, py, 7, 4.5, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#ef4444';
+          ctx.fill();
+          ctx.strokeStyle = '#fecaca';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        } else if (p.kind === 'albumin') {
+          // Large yellow plasma protein sphere
+          ctx.beginPath();
+          ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fill();
+
+          // If permeability > 130%, some albumin leaks into interstitial fluid!
+          if (m.perm > 130 && idx % 8 === 0) {
+            const leakY = capTop + capH + 24 + Math.sin(appState.animTime * 2 + idx) * 14;
+            ctx.beginPath();
+            ctx.arc(px, leakY, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.75)';
+            ctx.fill();
+          }
+        } else {
+          // Small solute/water molecule
+          ctx.beginPath();
+          ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = '#67e8f9';
+          ctx.fill();
+        }
+      });
+
+      // 5. Draw Body Tissue Cells (Spacing widens dynamically with Edema swellingLevel!)
+      const cellRowY = capTop + capH + 78 + m.swellingLevel * 22;
+      const cellCols = 5;
+      const cellSpacing = (capW - 40) / cellCols;
+      for (let c = 0; c < cellCols; c++) {
+        const cellX = padX + 35 + c * cellSpacing;
+        const cellR = Math.min(24, cellSpacing * 0.34);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cellX, cellRowY, cellR, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.25)';
+        ctx.fill();
+        ctx.strokeStyle = '#818cf8';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Nucleus
+        ctx.beginPath();
+        ctx.arc(cellX, cellRowY, cellR * 0.36, 0, Math.PI * 2);
+        ctx.fillStyle = '#4f46e5';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '700 10px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      const swellDesc = m.netAccumulation > 0.6
+        ? 'INTERSTITIAL SPACE EXPANDED (EDEMA — Excess Tissue Fluid)'
+        : 'INTERSTITIAL SPACE (Tissue Fluid Bathing Body Cells)';
+      ctx.fillText(swellDesc, W * 0.5, cellRowY + 34);
+
+      // 6. Draw Blind-Ended Lymphatic Capillary at Bottom
+      const lymphY = H - 36;
+      const lymphX1 = padX + 30;
+      const lymphX2 = padX + capW - 10;
+      const lymphH = 22;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(lymphX1, lymphY - lymphH / 2, lymphX2 - lymphX1, lymphH, [12, 0, 0, 12]);
+      ctx.fillStyle = m.lymph < 30 ? 'rgba(244, 63, 94, 0.2)' : 'rgba(16, 185, 129, 0.2)';
+      ctx.fill();
+      ctx.strokeStyle = m.lymph < 30 ? '#f43f5e' : '#34d399';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // If lymph blocked, draw red X clamp
+      if (m.lymph < 30) {
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 3;
+        const bx = lymphX1 + (lymphX2 - lymphX1) * 0.65;
+        ctx.beginPath();
+        ctx.moveTo(bx - 8, lymphY - 12); ctx.lineTo(bx + 8, lymphY + 12);
+        ctx.moveTo(bx + 8, lymphY - 12); ctx.lineTo(bx - 8, lymphY + 12);
+        ctx.stroke();
+      } else {
+        // Lymph drainage arrows entering blind-ended tip
+        drawVerticalForceArrow(ctx, lymphX1 + 25, lymphY - 24, lymphX1 + 25, lymphY - 2, '#34d399', '');
+        drawVerticalForceArrow(ctx, lymphX1 + 75, lymphY - 24, lymphX1 + 75, lymphY - 2, '#34d399', '');
+      }
+
+      ctx.fillStyle = m.lymph < 30 ? '#fda4af' : '#6ee7b7';
+      ctx.font = '700 9.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        m.lymph < 30
+          ? 'LYMPHATIC CAPILLARY BLOCKED (No Drainage of Excess Fluid)'
+          : 'Blind-Ended Lymphatic Capillary → Drains ~10% Excess Fluid to Subclavian Vein',
+        (lymphX1 + lymphX2) / 2,
+        lymphY + 3.5
+      );
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawVerticalForceArrow(ctx, x1, y1, x2, y2, color, label) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const headLen = 6;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = '800 8.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x1, Math.max(y1, y2) + 10);
+      }
+      ctx.restore();
+    }
+
+    function renderStarlingGraphCanvas() {
+      const canvas = document.getElementById('starling-graph-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const m = appState.tf;
+      const pad = { top: 22, right: 16, bottom: 28, left: 36 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const maxKpa = 7.5;
+
+      const yForKpa = (kpa) => pad.top + plotH - (kpa / maxKpa) * plotH;
+
+      // Horizontal Grid Lines (0 to 7 kPa)
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+      ctx.lineWidth = 1;
+      for (let k = 0; k <= 7; k += 1) {
+        const y = yForKpa(k);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 9px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${k} kPa`, pad.left - 5, y + 3);
+      }
+
+      // X-Axis Labels
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '700 9.5px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Arteriole End', pad.left, H - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText('Venule End', pad.left + plotW, H - 8);
+
+      const yArt = yForKpa(m.pbArt);
+      const yVen = yForKpa(m.pbVen);
+      const yOnc = yForKpa(m.effectiveOncoticPull);
+      const xCross = pad.left + m.crossoverX * plotW;
+
+      // Shade Ultrafiltration Polygon (Left of crossover, where P_B > Oncotic)
+      if (m.crossoverX > 0) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.18)';
+        ctx.beginPath();
+        ctx.moveTo(pad.left, yArt);
+        ctx.lineTo(xCross, yOnc);
+        ctx.lineTo(pad.left, yOnc);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Ultrafiltration (P_H > |ΔΨ|)', pad.left + 6, Math.min(yOnc - 6, (yArt + yOnc) / 2 + 3));
+        ctx.restore();
+      }
+
+      // Shade Osmotic Reabsorption Polygon (Right of crossover, where Oncotic > P_H)
+      if (m.crossoverX < 1) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.18)';
+        ctx.beginPath();
+        ctx.moveTo(xCross, yOnc);
+        ctx.lineTo(pad.left + plotW, yOnc);
+        ctx.lineTo(pad.left + plotW, yVen);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#2dd4bf';
+        ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Osmotic Reabsorption', pad.left + plotW - 6, Math.max(yOnc + 13, (yVen + yOnc) / 2 + 3));
+        ctx.restore();
+      }
+
+      // Shade Osmotic Reabsorption Polygon (Right of crossover, where Oncotic > P_B)
+      if (m.crossoverX < 1) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.18)';
+        ctx.beginPath();
+        ctx.moveTo(xCross, yOnc);
+        ctx.lineTo(pad.left + plotW, yOnc);
+        ctx.lineTo(pad.left + plotW, yVen);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#2dd4bf';
+        ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Reabsorption', pad.left + plotW - 6, Math.max(yOnc + 13, (yVen + yOnc) / 2 + 3));
+        ctx.restore();
+      }
+
+      // Dashed Amber Line: Effective Oncotic Pull (|ΔΨ|)
+      ctx.save();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, yOnc);
+      ctx.lineTo(pad.left + plotW, yOnc);
+      ctx.stroke();
+      ctx.restore();
+
+      // Solid Rose Line: Blood Hydrostatic Pressure (P_B)
+      ctx.save();
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, yArt);
+      ctx.lineTo(pad.left + plotW, yVen);
+      ctx.stroke();
+      ctx.restore();
+
+      // Crossover Point Dot
+      if (m.crossoverX > 0 && m.crossoverX < 1) {
+        ctx.beginPath();
+        ctx.arc(xCross, yOnc, 4.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#fde047';
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * ============================================================================
+     * MASTER ANIMATION LOOP
+     * ============================================================================
+     */
+    function mainLoop(timestamp) {
+      if (!appState.lastTimestamp) appState.lastTimestamp = timestamp;
+      const dt = Math.min(0.1, (timestamp - appState.lastTimestamp) / 1000);
+      appState.lastTimestamp = timestamp;
+
+      if (appState.isPlaying) {
+        appState.animTime += dt * appState.speed;
+      }
+
+      if (appState.activeModule === 1) {
+        renderCellZoomCanvas();
+        renderSmearCanvas();
+      } else if (appState.activeModule === 2) {
+        renderBodyCircCanvas(dt);
+      } else if (appState.activeModule === 3) {
+        renderHemoFlowCanvas(dt);
+        renderHemoGraphCanvas();
+      } else if (appState.activeModule === 4) {
+        renderTissueFluidCanvas(dt);
+        renderStarlingGraphCanvas();
+      }
+
+      requestAnimationFrame(mainLoop);
+    }
+
+    window.onload = function () {
+      selectCellType('rbc');
+      loadSmearSample(0);
+      selectVessel('aorta');
+      initBodyParticles();
+      updateHemodynamics();
+      initTissueFluidParticles();
+      updateTissueFluid();
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
+</body>
+</html>
